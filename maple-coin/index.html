@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=49897ddc">
 <style>
-:root{ --mc-blue:#3E6C8F; --mc-blue-soft:#E0EAF2; --mc-gold:#A8761A; --mc-gold-soft:#F4EAD2; --mc-soft:#F7E3DC; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --mc-blue:#86B3D6; --mc-blue-soft:#1E2C38; --mc-gold:#E2B75A; --mc-gold-soft:#33291A; --mc-soft:#3B241D; } }
-:root[data-theme="dark"]{ --mc-blue:#86B3D6; --mc-blue-soft:#1E2C38; --mc-gold:#E2B75A; --mc-gold-soft:#33291A; --mc-soft:#3B241D; }
+:root{ --mc-green:#2F7A4B; --mc-green-soft:#E1F1E6; --mc-blue:#3E6C8F; --mc-blue-soft:#E0EAF2; --mc-gold:#A8761A; --mc-gold-soft:#F4EAD2; --mc-soft:#F7E3DC; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --mc-green:#7FC79A; --mc-green-soft:#1B2E22; --mc-blue:#86B3D6; --mc-blue-soft:#1E2C38; --mc-gold:#E2B75A; --mc-gold-soft:#33291A; --mc-soft:#3B241D; } }
+:root[data-theme="dark"]{ --mc-green:#7FC79A; --mc-green-soft:#1B2E22; --mc-blue:#86B3D6; --mc-blue-soft:#1E2C38; --mc-gold:#E2B75A; --mc-gold-soft:#33291A; --mc-soft:#3B241D; }
 .kd-wrap{ max-width:860px; }
 .mc{ display:flex; flex-direction:column; gap:28px; padding:32px 0 48px; }
 .mc h1{ font-family:var(--kd-serif); font-size:clamp(28px,6vw,40px); line-height:1.2; margin:0; color:var(--kd-accent); text-wrap:balance; }
@@ -30,14 +30,16 @@
 .mc th{ font-size:13px; color:var(--kd-muted); font-weight:500; }
 .mc td.r,.mc th.r{ text-align:right; }
 .mc td a{ color:inherit; }
-.mc .routes{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-@media (max-width:760px){ .mc .routes{ grid-template-columns:1fr; } }
+.mc .routes{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+@media (max-width:600px){ .mc .routes{ grid-template-columns:1fr; } }
 .mc .route{ background:var(--kd-surface); border:1px solid var(--kd-line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
 .mc .route.b{ border-color:var(--kd-accent); box-shadow:inset 0 0 0 1px var(--kd-accent); }
 .mc .route h3{ margin:0; font-size:19px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .mc .tag{ font-size:12px; font-weight:500; padding:1px 8px; border-radius:999px; }
 .mc .tag.rec{ background:var(--kd-accent); color:var(--kd-surface); }
 .mc .tag.dog{ background:var(--mc-gold); color:var(--kd-surface); }
+.mc .tag.all{ background:var(--mc-green-soft); color:var(--mc-green); }
+.mc .sd{ fill:var(--mc-green); }
 .mc .tag.safe{ background:var(--mc-blue-soft); color:var(--mc-blue); }
 .mc .steps{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:6px; }
 .mc .stats{ display:grid; grid-template-columns:1fr; gap:6px; }
@@ -75,7 +77,8 @@
 </header>
 
 <section class="answer">
-  <p><b>推薦拚高派。</b>不買 100%，主力 70%，15% 只在前兩格賭。</p>
+  <p><b>最推薦全換杖派。</b>硬幣全部換法杖，用一般卷衝，平均最高。</p>
+  <p><b>不想花楓幣：拚高派。</b>不買 100%，主力 70%，15% 只在前兩格賭。</p>
 </section>
 
 <section>
@@ -96,7 +99,20 @@
   <h2>三條路線</h2>
   <div class="routes">
     <article class="route b">
-      <h3>拚高派 <span class="tag rec">推薦</span></h3>
+      <h3>全換杖派 <span class="tag rec">最推薦</span> <span class="tag all">一般卷</span></h3>
+      <ol class="steps">
+        <li>硬幣全部換法杖，共 <b>10 支</b>。</li>
+        <li>每支先上一般 <b>10%</b>，直到中一次。</li>
+        <li>中了 → 剩下的格子全上一般 60%。</li>
+        <li>10 支都上完，留最好的。</li>
+      </ol>
+      <div class="stats">
+        <div><div class="k">平均 AP（魔攻＋INT）</div><div class="v">+19.4</div></div>
+      </div>
+      <p class="note">一般卷要自己用楓幣買，平均約 52 張 10%、18 張 60%。</p>
+    </article>
+    <article class="route">
+      <h3>拚高派 <span class="tag dog" style="background:var(--kd-accent)">不花楓幣首選</span></h3>
       <ol class="steps">
         <li>買法杖，衝 2 張 <b>15%</b>。</li>
         <li>中了 → 剩下全上 70%，收工。</li>
@@ -136,8 +152,8 @@
 
 <section>
   <h2>最後 AP 落在哪</h2>
-  <div class="legend"><span><i style="background:var(--mc-blue)"></i>穩穩派</span><span><i style="background:var(--kd-accent)"></i>拚高派</span><span><i style="background:var(--mc-gold)"></i>賭狗流</span></div>
-  <div class="chart"><svg viewBox="0 0 680 270" role="img" aria-label="三條路線最後加了多少 AP 的機率"><line x1="40" x2="670" y1="224.0" y2="224.0" class="grid"/><text x="34" y="228.0" class="ax" text-anchor="end">0%</text><line x1="40" x2="670" y1="182.4" y2="182.4" class="grid"/><text x="34" y="186.4" class="ax" text-anchor="end">10%</text><line x1="40" x2="670" y1="140.8" y2="140.8" class="grid"/><text x="34" y="144.8" class="ax" text-anchor="end">20%</text><line x1="40" x2="670" y1="99.2" y2="99.2" class="grid"/><text x="34" y="103.2" class="ax" text-anchor="end">30%</text><line x1="40" x2="670" y1="57.6" y2="57.6" class="grid"/><text x="34" y="61.6" class="ax" text-anchor="end">40%</text><line x1="40" x2="670" y1="16.0" y2="16.0" class="grid"/><text x="34" y="20.0" class="ax" text-anchor="end">50%</text><rect x="49.0" y="218.7" width="23.4" height="5.3" class="sa" rx="2"><title>穩穩派 +9 以下：1.3%</title></rect><text x="60.7" y="214.7" class="val" text-anchor="middle">1</text><rect x="73.4" y="203.9" width="23.4" height="20.1" class="sb" rx="2"><title>拚高派 +9 以下：4.8%</title></rect><text x="85.1" y="199.9" class="val" text-anchor="middle">5</text><rect x="97.8" y="34.3" width="23.4" height="189.7" class="sc" rx="2"><title>賭狗流 +9 以下：45.6%</title></rect><text x="109.5" y="30.3" class="val" text-anchor="middle">46</text><text x="85.1" y="242" class="ax" text-anchor="middle">+9 以下</text><rect x="139.0" y="190.5" width="23.4" height="33.5" class="sa" rx="2"><title>穩穩派 +10～14：8.1%</title></rect><text x="150.7" y="186.5" class="val" text-anchor="middle">8</text><rect x="163.4" y="159.5" width="23.4" height="64.5" class="sb" rx="2"><title>拚高派 +10～14：15.5%</title></rect><text x="175.1" y="155.5" class="val" text-anchor="middle">16</text><rect x="187.8" y="224.0" width="23.4" height="0.0" class="sc" rx="2"><title>賭狗流 +10～14：0.0%</title></rect><text x="175.1" y="242" class="ax" text-anchor="middle">+10～14</text><rect x="229.0" y="104.5" width="23.4" height="119.5" class="sa" rx="2"><title>穩穩派 +15～17：28.7%</title></rect><text x="240.7" y="100.5" class="val" text-anchor="middle">29</text><rect x="253.4" y="111.5" width="23.4" height="112.5" class="sb" rx="2"><title>拚高派 +15～17：27.1%</title></rect><text x="265.1" y="107.5" class="val" text-anchor="middle">27</text><rect x="277.8" y="65.9" width="23.4" height="158.1" class="sc" rx="2"><title>賭狗流 +15～17：38.0%</title></rect><text x="289.5" y="61.9" class="val" text-anchor="middle">38</text><text x="265.1" y="242" class="ax" text-anchor="middle">+15～17</text><rect x="319.0" y="48.9" width="23.4" height="175.1" class="sa" rx="2"><title>穩穩派 +18～20：42.1%</title></rect><text x="330.7" y="44.9" class="val" text-anchor="middle">42</text><rect x="343.4" y="97.0" width="23.4" height="127.0" class="sb" rx="2"><title>拚高派 +18～20：30.5%</title></rect><text x="355.1" y="93.0" class="val" text-anchor="middle">31</text><rect x="367.8" y="224.0" width="23.4" height="0.0" class="sc" rx="2"><title>賭狗流 +18～20：0.0%</title></rect><text x="355.1" y="242" class="ax" text-anchor="middle">+18～20</text><rect x="409.0" y="141.4" width="23.4" height="82.6" class="sa" rx="2"><title>穩穩派 +21～23：19.9%</title></rect><text x="420.7" y="137.4" class="val" text-anchor="middle">20</text><rect x="433.4" y="148.7" width="23.4" height="75.3" class="sb" rx="2"><title>拚高派 +21～23：18.1%</title></rect><text x="445.1" y="144.7" class="val" text-anchor="middle">18</text><rect x="457.8" y="224.0" width="23.4" height="0.0" class="sc" rx="2"><title>賭狗流 +21～23：0.0%</title></rect><text x="445.1" y="242" class="ax" text-anchor="middle">+21～23</text><rect x="499.0" y="224.0" width="23.4" height="0.0" class="sa" rx="2"><title>穩穩派 +24～26：0.0%</title></rect><rect x="523.4" y="207.5" width="23.4" height="16.5" class="sb" rx="2"><title>拚高派 +24～26：4.0%</title></rect><text x="535.1" y="203.5" class="val" text-anchor="middle">4</text><rect x="547.8" y="167.4" width="23.4" height="56.6" class="sc" rx="2"><title>賭狗流 +24～26：13.6%</title></rect><text x="559.5" y="163.4" class="val" text-anchor="middle">14</text><text x="535.1" y="242" class="ax" text-anchor="middle">+24～26</text><rect x="589.0" y="224.0" width="23.4" height="0.0" class="sa" rx="2"><title>穩穩派 +27 以上：0.0%</title></rect><rect x="613.4" y="224.0" width="23.4" height="0.0" class="sb" rx="2"><title>拚高派 +27 以上：0.0%</title></rect><rect x="637.8" y="212.8" width="23.4" height="11.2" class="sc" rx="2"><title>賭狗流 +27 以上：2.7%</title></rect><text x="649.5" y="208.8" class="val" text-anchor="middle">3</text><text x="625.1" y="242" class="ax" text-anchor="middle">+27 以上</text><text x="40" y="264" class="ax">AP 加了多少（魔攻＋INT）</text></svg></div>
+  <div class="legend"><span><i style="background:var(--mc-blue)"></i>穩穩派</span><span><i style="background:var(--kd-accent)"></i>拚高派</span><span><i style="background:var(--mc-gold)"></i>賭狗流</span><span><i style="background:var(--mc-green)"></i>全換杖派</span></div>
+  <div class="chart"><svg viewBox="0 0 680 270" role="img" aria-label="三條路線最後加了多少 AP 的機率"><line x1="40" x2="670" y1="224.0" y2="224.0" class="grid"/><text x="34" y="228.0" class="ax" text-anchor="end">0%</text><line x1="40" x2="670" y1="182.4" y2="182.4" class="grid"/><text x="34" y="186.4" class="ax" text-anchor="end">10%</text><line x1="40" x2="670" y1="140.8" y2="140.8" class="grid"/><text x="34" y="144.8" class="ax" text-anchor="end">20%</text><line x1="40" x2="670" y1="99.2" y2="99.2" class="grid"/><text x="34" y="103.2" class="ax" text-anchor="end">30%</text><line x1="40" x2="670" y1="57.6" y2="57.6" class="grid"/><text x="34" y="61.6" class="ax" text-anchor="end">40%</text><line x1="40" x2="670" y1="16.0" y2="16.0" class="grid"/><text x="34" y="20.0" class="ax" text-anchor="end">50%</text><rect x="49.0" y="218.7" width="18.0" height="5.3" class="sa" rx="2"><title>穩穩派 +9 以下：1.3%</title></rect><text x="58.0" y="214.7" class="val" text-anchor="middle">1</text><rect x="68.0" y="203.9" width="18.0" height="20.1" class="sb" rx="2"><title>拚高派 +9 以下：4.8%</title></rect><text x="77.0" y="199.9" class="val" text-anchor="middle">5</text><rect x="87.0" y="34.3" width="18.0" height="189.7" class="sc" rx="2"><title>賭狗流 +9 以下：45.6%</title></rect><text x="96.0" y="30.3" class="val" text-anchor="middle">46</text><rect x="106.0" y="222.5" width="18.0" height="1.5" class="sd" rx="2"><title>全換杖派 +9 以下：0.4%</title></rect><text x="86.5" y="242" class="ax" text-anchor="middle">+9 以下</text><rect x="139.0" y="190.5" width="18.0" height="33.5" class="sa" rx="2"><title>穩穩派 +10～14：8.1%</title></rect><text x="148.0" y="186.5" class="val" text-anchor="middle">8</text><rect x="158.0" y="159.5" width="18.0" height="64.5" class="sb" rx="2"><title>拚高派 +10～14：15.5%</title></rect><text x="167.0" y="155.5" class="val" text-anchor="middle">16</text><rect x="177.0" y="224.0" width="18.0" height="0.0" class="sc" rx="2"><title>賭狗流 +10～14：0.0%</title></rect><rect x="196.0" y="179.3" width="18.0" height="44.7" class="sd" rx="2"><title>全換杖派 +10～14：10.8%</title></rect><text x="205.0" y="175.3" class="val" text-anchor="middle">11</text><text x="176.5" y="242" class="ax" text-anchor="middle">+10～14</text><rect x="229.0" y="104.5" width="18.0" height="119.5" class="sa" rx="2"><title>穩穩派 +15～17：28.7%</title></rect><text x="238.0" y="100.5" class="val" text-anchor="middle">29</text><rect x="248.0" y="111.5" width="18.0" height="112.5" class="sb" rx="2"><title>拚高派 +15～17：27.1%</title></rect><text x="257.0" y="107.5" class="val" text-anchor="middle">27</text><rect x="267.0" y="65.9" width="18.0" height="158.1" class="sc" rx="2"><title>賭狗流 +15～17：38.0%</title></rect><text x="276.0" y="61.9" class="val" text-anchor="middle">38</text><rect x="286.0" y="117.6" width="18.0" height="106.4" class="sd" rx="2"><title>全換杖派 +15～17：25.6%</title></rect><text x="295.0" y="113.6" class="val" text-anchor="middle">26</text><text x="266.5" y="242" class="ax" text-anchor="middle">+15～17</text><rect x="319.0" y="48.9" width="18.0" height="175.1" class="sa" rx="2"><title>穩穩派 +18～20：42.1%</title></rect><text x="328.0" y="44.9" class="val" text-anchor="middle">42</text><rect x="338.0" y="97.0" width="18.0" height="127.0" class="sb" rx="2"><title>拚高派 +18～20：30.5%</title></rect><text x="347.0" y="93.0" class="val" text-anchor="middle">31</text><rect x="357.0" y="224.0" width="18.0" height="0.0" class="sc" rx="2"><title>賭狗流 +18～20：0.0%</title></rect><rect x="376.0" y="71.6" width="18.0" height="152.4" class="sd" rx="2"><title>全換杖派 +18～20：36.6%</title></rect><text x="385.0" y="67.6" class="val" text-anchor="middle">37</text><text x="356.5" y="242" class="ax" text-anchor="middle">+18～20</text><rect x="409.0" y="141.4" width="18.0" height="82.6" class="sa" rx="2"><title>穩穩派 +21～23：19.9%</title></rect><text x="418.0" y="137.4" class="val" text-anchor="middle">20</text><rect x="428.0" y="148.7" width="18.0" height="75.3" class="sb" rx="2"><title>拚高派 +21～23：18.1%</title></rect><text x="437.0" y="144.7" class="val" text-anchor="middle">18</text><rect x="447.0" y="224.0" width="18.0" height="0.0" class="sc" rx="2"><title>賭狗流 +21～23：0.0%</title></rect><rect x="466.0" y="132.1" width="18.0" height="91.9" class="sd" rx="2"><title>全換杖派 +21～23：22.1%</title></rect><text x="475.0" y="128.1" class="val" text-anchor="middle">22</text><text x="446.5" y="242" class="ax" text-anchor="middle">+21～23</text><rect x="499.0" y="224.0" width="18.0" height="0.0" class="sa" rx="2"><title>穩穩派 +24～26：0.0%</title></rect><rect x="518.0" y="207.5" width="18.0" height="16.5" class="sb" rx="2"><title>拚高派 +24～26：4.0%</title></rect><text x="527.0" y="203.5" class="val" text-anchor="middle">4</text><rect x="537.0" y="167.4" width="18.0" height="56.6" class="sc" rx="2"><title>賭狗流 +24～26：13.6%</title></rect><text x="546.0" y="163.4" class="val" text-anchor="middle">14</text><rect x="556.0" y="204.9" width="18.0" height="19.1" class="sd" rx="2"><title>全換杖派 +24～26：4.6%</title></rect><text x="565.0" y="200.9" class="val" text-anchor="middle">5</text><text x="536.5" y="242" class="ax" text-anchor="middle">+24～26</text><rect x="589.0" y="224.0" width="18.0" height="0.0" class="sa" rx="2"><title>穩穩派 +27 以上：0.0%</title></rect><rect x="608.0" y="224.0" width="18.0" height="0.0" class="sb" rx="2"><title>拚高派 +27 以上：0.0%</title></rect><rect x="627.0" y="212.8" width="18.0" height="11.2" class="sc" rx="2"><title>賭狗流 +27 以上：2.7%</title></rect><text x="636.0" y="208.8" class="val" text-anchor="middle">3</text><rect x="646.0" y="224.0" width="18.0" height="0.0" class="sd" rx="2"><title>全換杖派 +27 以上：0.0%</title></rect><text x="626.5" y="242" class="ax" text-anchor="middle">+27 以上</text><text x="40" y="264" class="ax">AP 加了多少（魔攻＋INT）</text></svg></div>
 </section>
 
 <section>
