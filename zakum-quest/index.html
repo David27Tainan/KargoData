@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>殘暴炎魔前置任務｜魔龍數據</title>
+<meta name="description" content="《楓之谷 Classic》殘暴炎魔前置任務攻略：三個階段在做什麼、廢礦洞窟的箱子與岩石怎麼分、哪個礦洞打得到鑰匙和回家卷軸秘笈、建議路線與寶箱陷阱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=49897ddc">
+<style>
+:root{--zq-night:#170A06;--zq-ember:#FF9C00;--zq-gold:#F2C36B;--zq-gold2:#FCD49F;--zq-brown:#96462C;--zq-paper:#FBF3E4;--zq-key:#D8362B;--zq-doc:#2E9D4F}
+body.kd-body{background:var(--zq-night)}
+.zq-hero{position:relative;color:#fff;padding:56px 16px 40px;background:radial-gradient(ellipse at 70% 20%,#7A2A0E 0%,#2A0D06 55%,#0B0504 100%);overflow:hidden}
+.zq-hero::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,#7A2A0E,var(--zq-ember),#7A2A0E)}
+.zq-in{max-width:980px;margin:0 auto;position:relative}
+.zq-hero .kick{color:var(--zq-gold);font-size:14px;letter-spacing:.2em}
+.zq-hero h1{margin:6px 0 10px;font-family:var(--kd-serif);font-size:clamp(34px,6vw,54px);line-height:1.08;
+  background:linear-gradient(180deg,#FFF6DC,var(--zq-gold) 55%,var(--zq-ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.zq-hero p{margin:0;max-width:62ch;color:#F1E6DA;font-size:16px}
+.zq-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+@media(max-width:760px){.zq-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zq-step{background:rgba(255,255,255,.06);border:1px solid rgba(242,195,107,.45);border-radius:12px;padding:12px 14px}
+.zq-step b{display:block;color:var(--zq-gold2);font-size:15px}
+.zq-step span{display:block;font-size:13px;color:#D9CBBE;margin-top:4px}
+.zq-step .got{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#fff}
+.zq-toc{position:sticky;top:0;z-index:10;background:#1E0C06;border-bottom:1px solid rgba(242,195,107,.35)}
+.zq-toc div{max-width:980px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.zq-toc a{flex:none;padding:12px 10px;color:#D9CBBE;text-decoration:none;font-size:14px;border-bottom:3px solid transparent}
+.zq-toc a:hover{color:var(--zq-gold)}
+@media(max-width:900px){.zq-toc{position:static}}
+html{scroll-padding-top:56px}
+.zq-page{background:var(--zq-paper);color:#2B2118}
+.zq-body{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+.zq-body section{margin-bottom:40px}
+.zq-body h2{font-family:var(--kd-serif);font-size:26px;color:var(--zq-brown);margin:0 0 6px;padding-left:12px;border-left:5px solid var(--zq-ember)}
+.zq-body h2+p.sub{margin:0 0 14px;color:#7A6650;font-size:14px;padding-left:17px}
+.zq-body h3{font-size:18px;margin:22px 0 8px;color:#2B2118}
+.zq-body p{line-height:1.75;margin:0 0 12px}
+.zq-body ul,.zq-body ol{line-height:1.75;margin:0 0 12px;padding-left:1.2em}
+.zq-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:720px){.zq-cols{grid-template-columns:1fr}}
+.zq-card{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:14px 18px;box-shadow:0 2px 10px rgba(150,70,44,.08)}
+.zq-card h4{margin:0 0 6px;font-size:16px}
+.zq-card>:last-child{margin-bottom:0}
+.zq-warn{background:#FFF1E0;border:1px solid #F2B56B;border-radius:10px;padding:10px 14px;color:#7A3B12;margin:0 0 14px}
+.zq-warn b{color:#B23A1E}
+.zq-shot{margin:0 0 12px;border-radius:12px;overflow:hidden;border:1px solid #3A1A0E;background:#000;width:fit-content;max-width:100%}
+.zq-shot img{display:block;max-width:100%;height:auto}
+.zq-shot figcaption{background:#fff;color:#7A6650;font-size:13px;padding:6px 10px}
+.zq-ic{display:inline-block;vertical-align:middle;flex:none;image-rendering:pixelated}
+.zq-tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+.zq-tbl th{background:#2B2118;color:var(--zq-gold2);text-align:left;font-weight:500;padding:8px 10px;font-size:13px}
+.zq-tbl td{padding:8px 10px;border-top:1px solid #EFE3CC;vertical-align:middle}
+.zq-tbl tr:nth-child(even) td{background:#FFFBF2}
+.zq-wrap{overflow-x:auto}
+.zq-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.k{color:var(--zq-key);font-weight:700}.d{color:var(--zq-doc);font-weight:700}
+.zq-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px;font-size:14px}
+.zq-legend span{display:inline-flex;align-items:center;gap:6px}
+.zq-legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.zq-route{list-style:none;padding:0;margin:0;counter-reset:r}
+.zq-route li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-top:1px dashed #E2CFA6}
+.zq-route li:first-child{border-top:0}
+.zq-route li::before{content:counter(r);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--zq-gold2);
+  background:radial-gradient(circle at 35% 30%,#4A2414,#1E0C06);border:2px solid var(--zq-gold);font-family:var(--kd-serif)}
+.zq-route b{color:#2B2118}
+.zq-route small{display:block;color:#7A6650;font-size:13px}
+.zq-tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;border:1px solid}
+.zq-tag.k{border-color:var(--zq-key);background:#FCE6E3}.zq-tag.d{border-color:var(--zq-doc);background:#E3F5E8}.zq-tag.s{border-color:#8C847A;color:#615A52;background:#F2EEE8;font-weight:400}
+.zq-short{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#2B2118;color:var(--zq-gold2);border-radius:12px;padding:12px 14px;font-size:14px}
+.zq-short span{background:rgba(255,255,255,.08);border:1px solid rgba(242,195,107,.4);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.zq-short em{font-style:normal;color:#9C8E80}
+.zq-trap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.zq-trap{grid-template-columns:1fr}}
+.zq-trap div{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:12px 14px;border-top:4px solid #8C847A}
+.zq-trap div.bad{border-top-color:var(--zq-key)}
+.zq-trap b{display:block;margin-bottom:4px}
+.kd-foot{background:var(--zq-night);color:#A99A8C;border-top:1px solid rgba(242,195,107,.25)}
+.kd-foot a{color:var(--zq-gold2)}
+</style>
+</head>
+<body class="kd-body">
+<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../bosses/">野王</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/" aria-current="page">攻略</a><a href="../intel/">遊戲情報</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
+<header class="zq-hero"><div class="zq-in">
+  <div class="kick">首領前置任務</div>
+  <h1>殘暴炎魔前置任務</h1>
+  <p>想見殘暴炎魔，要先做出祭品「火焰之眼」。整個前置分三個階段，第一階段的廢礦洞窟最花時間，這頁教你怎麼走最快。</p>
+  <div class="zq-flow">
+    <div class="zq-step"><b>接任務</b><span>冰原雪域長老公館，找自己職業的長老</span></div>
+    <div class="zq-step"><b>第 1 階段</b><span>廢礦洞窟調查，每天 3 次</span><div class="got"><i class="zq-ic" style="width:26px;height:24px;background:url(../assets/item_0.png) -4047px -3288px"></i>火石母礦碎片</div></div>
+    <div class="zq-step"><b>第 2 階段</b><span>殘暴炎魔地城，每天 3 次</span><div class="got"><i class="zq-ic" style="width:26px;height:32px;background:url(../assets/item_0.png) -7px -3324px"></i>火山的心臟</div></div>
+    <div class="zq-step"><b>第 3 階段</b><span>交 30 個殭屍的金齒，請人冶煉</span><div class="got"><i class="zq-ic" style="width:28px;height:31px;background:url(../assets/item_0.png) -726px -3164px"></i>火焰之眼</div></div>
+  </div>
+</div></header>
+<nav class="zq-toc" aria-label="章節"><div>
+  <a href="#start">怎麼開始</a><a href="#terms">箱子與岩石</a><a href="#rule">第一階段規則</a><a href="#map">礦洞地圖</a><a href="#cave16">16 號礦洞</a><a href="#route">建議路線</a><a href="#trap">寶箱陷阱</a><a href="#stage2">第二、三階段</a><a href="#altar">祭壇</a>
+</div></nav>
+
+<main class="zq-page"><div class="zq-body">
+
+<section id="start">
+  <h2>怎麼開始</h2>
+  <p class="sub">全部在冰原雪域的廢棄礦坑附近進行</p>
+  <ol>
+    <li>到<b>冰原雪域長老公館</b>，跟自己職業的長老接前置任務。</li>
+    <li>組隊。<b>一個人的隊伍也可以</b>，但隊伍裡每個人都要接過長老的任務。</li>
+    <li>由<b>隊長</b>跟 NPC <b>阿杜比斯</b>說話，選要挑戰的階段。</li>
+  </ol>
+  <div class="zq-wrap"><table class="zq-tbl">
+    <thead><tr><th>階段</th><th>做什麼</th><th>拿到</th><th>每天次數</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 階段</td><td>調查廢礦洞窟，湊 7 把寶箱鑰匙開大寶箱</td><td><span class="zq-item"><i class="zq-ic" style="width:26px;height:24px;background:url(../assets/item_0.png) -4047px -3288px"></i>火石母礦碎片</span></td><td>3 次</td></tr>
+      <tr><td>第 2 階段</td><td>穿過熔岩障礙地圖，調查最深處的寶箱</td><td><span class="zq-item"><i class="zq-ic" style="width:26px;height:32px;background:url(../assets/item_0.png) -7px -3324px"></i>火山的心臟</span></td><td>3 次</td></tr>
+      <tr><td>第 3 階段</td><td>帶 30 個殭屍的金齒，請人把碎片和心臟冶煉</td><td><span class="zq-item"><i class="zq-ic" style="width:28px;height:31px;background:url(../assets/item_0.png) -726px -3164px"></i>火焰之眼</span></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="terms">
+  <h2>先認識：箱子與岩石</h2>
+  <p class="sub">每個小礦洞要打的東西，用「左／右」加「箱／岩」來講</p>
+  <figure class="zq-shot"><img src="img/legend.webp" alt="右箱、右岩、左箱、左岩的樣子" loading="lazy"></figure>
+  <div class="zq-cols">
+    <div class="zq-card"><h4>箱子：看它面朝哪邊</h4><p>箱子正面朝右就是「右箱」，朝左就是「左箱」，很好認。</p></div>
+    <div class="zq-card"><h4>岩石：看比較斜的那一面</h4><p>岩石比較傾斜、比較長的那一面在右邊就是「右岩」，在左邊就是「左岩」。</p></div>
+  </div>
+</section>
+
+<section id="rule">
+  <h2>第一階段規則</h2>
+  <p class="sub">廢礦洞窟調查：湊 7 把鑰匙，開最深處的大寶箱</p>
+  <div class="zq-cols">
+    <div class="zq-card"><ul>
+      <li>打破洞窟裡的箱子和岩石，收集 <span class="zq-item"><i class="zq-ic" style="width:26px;height:33px;background:url(../assets/item_0.png) -687px -3163px"></i><b class="k">寶箱鑰匙 7 把</b></span>。</li>
+      <li><b>只能用普通攻擊打</b>，技能打不壞。</li>
+      <li>順便收集 <span class="zq-item"><i class="zq-ic" style="width:31px;height:29px;background:url(../assets/item_0.png) -644px -3165px"></i><b class="d">回家卷軸秘笈</b></span>，收集到 <b>30 張以上</b>，完成時會多拿 <span class="zq-item"><i class="zq-ic" style="width:32px;height:30px;background:url(../assets/item_0.png) -2804px -2245px"></i>廢礦區移動卷軸</span>。</li>
+      <li>7 把鑰匙<b>丟到最深處的大寶箱上</b>（可以一次丟完），等一下就會掉出 <span class="zq-item"><i class="zq-ic" style="width:26px;height:27px;background:url(../assets/item_0.png) -767px -3166px"></i>火石的母礦</span>。</li>
+      <li>隊員拿到的東西都交給隊長，由<b>隊長</b>帶著火石的母礦去找 NPC <b>奧拉</b>。</li>
+    </ul></div>
+    <div>
+      <div class="zq-warn"><b>注意！</b>跟奧拉說完話後會出現一個傳送點，<b>要走進傳送點才會拿到獎勵</b>（每個隊員都拿到火石母礦碎片）。不要直接離開，也不要等到時間用完被踢出去。</div>
+      <div class="zq-warn">在裡面拿到的特殊道具帶不出去，離開時會被收走。通關太快也會拿不到獎勵。</div>
+      <figure class="zq-shot"><img src="img/chest.webp" alt="廢棄礦坑箱：你要打開這個寶箱嗎？" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>礦洞地圖：哪裡打得到什麼</h2>
+  <p class="sub">外側大地圖上有 1～16 號礦洞，每個礦洞裡面又分 1～2 小關</p>
+  <div class="zq-legend">
+    <span><i style="background:var(--zq-key)"></i><b class="k">紅字</b>：打得到寶箱鑰匙</span>
+    <span><i style="background:var(--zq-doc)"></i><b class="d">綠字</b>：打得到回家卷軸秘笈</span>
+    <span><i style="background:#17C950;border-radius:50%"></i>綠底編號：一般礦洞</span>
+    <span><i style="background:#ED1C24;border-radius:50%"></i>紅底編號：這個礦洞打得到鑰匙</span>
+  </div>
+  <div class="zq-cols">
+    <div class="zq-card"><h4>只要材料</h4><p>只走<b class="k">紅底編號</b>的礦洞，湊滿 7 把鑰匙就好。</p></div>
+    <div class="zq-card"><h4>也要卷軸</h4><p>所有標了字的礦洞都要走，秘笈湊到 30 張。</p></div>
+  </div>
+  <figure class="zq-shot" style="margin-top:12px"><img src="img/map_main.webp" alt="廢礦洞窟外側地圖，標出 1～15 號礦洞每一關要打的箱子與岩石" loading="lazy"><figcaption>外側地圖：例如「9-2 左岩×1」是 9 號礦洞第 2 關要打 1 個左岩；外側地圖上也有 3 個左岩可打</figcaption></figure>
+</section>
+
+<section id="cave16">
+  <h2>16 號礦洞（最深處）</h2>
+  <p class="sub">照路線走到這裡，通常已經有 4 把鑰匙、29 張秘笈</p>
+  <div class="zq-cols">
+    <div class="zq-card"><ul>
+      <li><b>16-2 左箱</b>、<b>16-3 右箱</b>：各打出一把鑰匙。</li>
+      <li><b>16-4</b> 或 <b>16-6</b> 的左岩：二選一打，補到第 30 張秘笈。</li>
+      <li><b>16-5</b>：打左箱和唯一的岩石，就能湊滿 <b class="k">7 把鑰匙</b>。</li>
+      <li>把 7 把鑰匙丟到大寶箱上，拿火石的母礦回去找奧拉。</li>
+    </ul></div>
+    <figure class="zq-shot"><img src="img/map_16.webp" alt="16 號礦洞地圖，標出 16-1 到 16-6 要打的東西" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="route">
+  <h2>建議路線（鑰匙＋卷軸都要）</h2>
+  <p class="sub">「捷徑」代表礦洞裡有直接回到入口的路</p>
+  <div class="zq-short">
+    <span>外側 3 張</span><em>→</em><span>2 捷</span><em>→</em><span>3 捷</span><em>→</em><span>4</span><em>→</em><span>5-1</span><em>→</em><span>6</span><em>→</em><span>8</span><em>→</em><span>13</span><em>→</em><span>14-1</span><em>→</em><span>15 捷</span><em>→</em><span>1 右上</span><em>→</em><span>7-1（16-2、16-3）</span><em>→</em><span>9 捷</span><em>→</em><span>12 捷</span><em>→</em><span>11</span><em>→</em><span>10</span><em>→</em><span>16-2、16-3</span><em>→</em><span>16-4 或 16-6</span><em>→</em><span>16-5 開寶箱</span>
+  </div>
+  <ol class="zq-route" style="margin-top:14px">
+    <li><div><b>外側地圖</b>：先敲地上的石頭，拿 3 張秘笈。</div></li>
+    <li><div><b>2 號</b>：左岩 ×1<span class="zq-tag d">秘笈</span><small>2、3 號裡面的路都會回到入口。</small></div></li>
+    <li><div><b>3 號</b>：3-1 左岩 ×1、3-2 左岩 ×2<span class="zq-tag d">秘笈</span></div></li>
+    <li><div><b>4 號</b>：4-1 沒東西；4-2 右岩 ×1，另一個右岩<span class="zq-tag k">鑰匙</span><small>裡面會傳到 5-1。</small></div></li>
+    <li><div><b>5 號</b>：5-1 左岩 ×1 → <b>6 號</b>：6-1 左岩 ×1<span class="zq-tag d">秘笈</span></div></li>
+    <li><div><b>8 號</b>：8-1 左岩、右岩各 1；8-2 沒東西<span class="zq-tag d">秘笈</span><small>打完如果在很深的地方，可以從 8-2 左上角快速傳到 13-1。</small></div></li>
+    <li><div><b>13 號</b>：13-1 左岩 ×2<span class="zq-tag d">秘笈</span><small>裡面會快速傳到 14-1。</small></div></li>
+    <li><div><b>14 號</b>：14-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>有回入口的捷徑。</small></div></li>
+    <li><div><b>15 號</b>：15-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>有回入口的捷徑。</small></div></li>
+    <li><div><b>1 號</b>：1-1 左岩 ×1、1-2 左岩 ×1<span class="zq-tag d">秘笈</span><small>右上角可以快速去 7-1，右下角回到最外層。</small></div></li>
+    <li><div><b>7 號</b>：7-1 左岩 ×1；7-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span><small>裡面會通到 16 號。可以先去 16-2（左箱）、16-3（右箱）打鑰匙，被傳出來就去 9 號。</small></div></li>
+    <li><div><b>9 號</b>：9-1 右岩 ×1；9-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>有回入口的捷徑。</small></div></li>
+    <li><div><b>12 號</b>：12-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>有回入口的捷徑。</small></div></li>
+    <li><div><b>11 號</b>：11-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>打完直接回頭。</small></div></li>
+    <li><div><b>10 號</b>：10-1 左岩 ×1、10-2 左岩 ×2<span class="zq-tag d">秘笈</span></div></li>
+    <li><div><b>16 號</b>：這時至少有 4 把鑰匙、29 張秘笈。16-2、16-3 還沒拿到鑰匙就繼續打 → 16-4 或 16-6 左岩擇一 → 16-5 打完開大寶箱。</div></li>
+  </ol>
+</section>
+
+<section id="trap">
+  <h2>寶箱的陷阱</h2>
+  <p class="sub">岩石沒東西就是沒東西；箱子就不一定了</p>
+  <div class="zq-trap">
+    <div><b>空箱</b>只掉小豆粥、炸雞之類的。這算運氣好的。</div>
+    <div class="bad"><b>跑出怪物</b>打開會冒出怪來打你。</div>
+    <div class="bad"><b>傳回最外面</b>直接把你送回外側地圖，要重新走進來。</div>
+  </div>
+  <p style="margin-top:12px">最麻煩的是同一關有很多個方向對的箱子時：為了打一把鑰匙，可能被傳出去好幾次。</p>
+</section>
+
+<section id="stage2">
+  <h2>第二、三階段</h2>
+  <div class="zq-cols">
+    <div class="zq-card"><h4>第 2 階段：殘暴炎魔地城</h4><ul>
+      <li>就是大家熟悉的「忍耐」跳台地圖。</li>
+      <li>機關和岩漿一下打 100～200 血。</li>
+      <li>沒有時間限制，慢慢跳就好；血不夠可以坐椅子回血。</li>
+      <li>跳到最深處調查寶箱，拿到 <span class="zq-item"><i class="zq-ic" style="width:26px;height:32px;background:url(../assets/item_0.png) -7px -3324px"></i>火山的心臟</span>。</li>
+    </ul></div>
+    <div class="zq-card"><h4>第 3 階段：冶煉</h4><ul>
+      <li>帶 <span class="zq-item"><i class="zq-ic" style="width:28px;height:28px;background:url(../assets/item_0.png) -2606px -3006px"></i><b>殭屍的金齒 30 個</b></span> 去找阿杜比斯。</li>
+      <li>他會把 <span class="zq-item"><i class="zq-ic" style="width:26px;height:24px;background:url(../assets/item_0.png) -4047px -3288px"></i>火石母礦碎片</span> 和 <span class="zq-item"><i class="zq-ic" style="width:26px;height:32px;background:url(../assets/item_0.png) -7px -3324px"></i>火山的心臟</span> 冶煉成 <span class="zq-item"><i class="zq-ic" style="width:28px;height:31px;background:url(../assets/item_0.png) -726px -3164px"></i>火焰之眼</span>。</li>
+      <li>記得先在<b>其他欄</b>留空位。</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="altar">
+  <h2>殘暴炎魔祭壇</h2>
+  <div class="zq-card"><ul>
+    <li>要完成第 3 階段，而且身上有<b>火焰之眼</b>才能進去。</li>
+    <li>祭壇<b>每週只能進 1 次</b>。</li>
+    <li>要先組「殘暴炎魔遠征隊」。<b>在哪個頻道打，官方還沒公布。</b></li>
+  </ul></div>
+  <p style="margin-top:14px"><a href="../intel/#zakum" style="color:var(--zq-brown);font-weight:700">看殘暴炎魔本體與 8 隻手臂的資料 ›</a></p>
+</section>
+
+</div></main>
+<div class="kd-foot" role="contentinfo">《楓之谷 Classic》殘暴炎魔前置任務 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a></div>
+</body>
+</html>

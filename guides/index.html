@@ -39,6 +39,7 @@
 .gtag{ align-self:flex-start; font-size:12px; padding:1px 8px; border-radius:999px; background:var(--gold-soft); color:var(--kd-ink); border:1px solid var(--gold); }
 .gch{ font-size:13px; color:var(--kd-muted); display:flex; flex-wrap:wrap; align-items:center; gap:2px; }
 .gd{ font-size:14px; }
+.sec{ font-family:var(--kd-serif); font-size:24px; margin:36px 0 12px; padding-top:20px; border-top:2px solid var(--kd-line); color:var(--kd-ink); }
 .empty{ color:var(--kd-muted); font-size:15px; padding:20px 0; }
 .jobic{ display:inline-block; vertical-align:middle; }
 .jobic i{ display:block; }
@@ -58,13 +59,15 @@
 <div class="tags" id="tags" role="group" aria-label="四轉職業"></div>
 <div class="list" id="list"><a class="guide" href="../gunslinger/" data-c="500" data-j="522"><span class="gt">槍神攻略</span><span class="gtag">槍神</span><span class="gch"><span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-1123px -1px"></i></span>海盜 → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-1251px -1px"></i></span>槍手 → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-1283px -1px"></i></span>神槍手 → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-1315px -1px"></i></span>槍神</span><span class="gd">海盜火槍路線：練功地點、各轉配點、火焰噴射燒怪、四轉輸出比較、裝備、子彈、移動技術與 BOSS；標出 Artale 限定和目前版本沒有的內容。</span></a><a class="guide" href="../icelightning/" data-c="200" data-j="222"><span class="gt">冰雷大魔導士攻略</span><span class="gtag">大魔導士(冰、雷)</span><span class="gch"><span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-355px -1px"></i></span>法師 → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-483px -1px"></i></span>巫師(冰、雷) → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-515px -1px"></i></span>魔導士(冰、雷) → <span class="jobic" aria-hidden="true"><i style="width:26px;height:30px;background-image:url('../assets/job_0.png');background-position:-547px -1px"></i></span>大魔導士(冰、雷)</span><span class="gd">法師冰雷路線：特色、全智配點、轉職路線、一到三轉技能加點、武器路線。</span></a></div>
 <p class="empty" id="empty" hidden>這個職業還沒有攻略。</p>
+<h2 class="sec">任務與首領</h2>
+<div class="list"><a class="guide" href="../zakum-quest/"><span class="gt">殘暴炎魔前置任務</span><span class="gtag">首領前置</span><span class="gd">三個階段在做什麼、廢礦洞窟的箱子與岩石怎麼分、1～16 號礦洞打得到鑰匙和秘笈的位置、建議路線與寶箱陷阱。</span></a></div>
 </main>
 <div class="kd-foot" role="contentinfo">資料取自《楓之谷 Classic》客戶端 2.0.6 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a></div>
 <script>
 (function(){
   var D = {"classes": [{"c": 100, "name": "劍士", "fourth": [{"j": 112, "name": "英雄"}, {"j": 122, "name": "聖騎士"}, {"j": 132, "name": "黑騎士"}]}, {"c": 200, "name": "法師", "fourth": [{"j": 212, "name": "大魔導士(火、毒)"}, {"j": 222, "name": "大魔導士(冰、雷)"}, {"j": 232, "name": "主教"}]}, {"c": 300, "name": "弓箭手", "fourth": [{"j": 312, "name": "箭神"}, {"j": 322, "name": "神射手"}]}, {"c": 400, "name": "盜賊", "fourth": [{"j": 412, "name": "夜使者"}, {"j": 422, "name": "暗影神偷"}]}, {"c": 500, "name": "海盜", "fourth": [{"j": 512, "name": "拳霸"}, {"j": 522, "name": "槍神"}]}], "guides": []};
   var cards = [].slice.call(document.querySelectorAll('.cls'));
-  var guides = [].slice.call(document.querySelectorAll('.guide'));
+  var guides = [].slice.call(document.querySelectorAll('#list .guide'));
   var tagsEl = document.getElementById('tags'), empty = document.getElementById('empty');
   var cur = {c: 0, j: 0};
   function count(f){ return guides.filter(f).length; }
