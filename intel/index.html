@@ -152,7 +152,7 @@ body.kd-body{background:var(--it-night)}
     <a class="it-tab" href="#soon">即將公開</a>
   </nav>
   <button class="it-bgm" type="button" aria-pressed="false" aria-label="背景音樂" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></g><path class="slash" d="M3 3l18 18" stroke-width="2.4"/></svg></button>
-  <audio id="itBgm" src="img/bgm.wav" loop preload="none"></audio>
+  <audio id="itBgm" src="img/bgm.wav" loop preload="auto"></audio>
 </div></div>
 
 <button class="it-arrow it-prev" type="button" aria-label="上一頁">‹</button>
@@ -536,7 +536,16 @@ body.kd-body{background:var(--it-night)}
   var bt=document.querySelector('.it-bgm'),au=document.getElementById('itBgm');
   au.volume=.45;
   function ui(on){bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on?'true':'false');bt.title=on?'關閉背景音樂':'播放背景音樂'}
-  bt.onclick=function(){if(au.paused){au.play().then(function(){ui(true)}).catch(function(){ui(false)})}else{au.pause();ui(false)}};
+  // 預設開啟；使用者按掉後記住（kd-bgm=off）。瀏覽器擋自動播放時，等第一次點擊／按鍵再開始。
+  var KEY='kd-bgm';function pref(){try{return localStorage.getItem(KEY)!=='off'}catch(e){return true}}
+  function save(on){try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}}
+  function play(){return au.play().then(function(){ui(true);unhook()}).catch(function(){ui(false)})}
+  var evs=['pointerdown','keydown','touchstart'];
+  function kick(e){if(e.target.closest&&e.target.closest('.it-bgm'))return;if(pref()&&au.paused)play();unhook()}
+  function hook(){evs.forEach(function(t){document.addEventListener(t,kick,true)})}
+  function unhook(){evs.forEach(function(t){document.removeEventListener(t,kick,true)})}
+  bt.onclick=function(){unhook();if(au.paused){save(true);play()}else{au.pause();save(false);ui(false)}};
+  if(pref()){hook();play()}
 
   // 炎魔手臂：數字 ↔ 表格列互相標示
   function arm(n,on){document.querySelectorAll('[data-arm="'+n+'"]').forEach(function(e){e.classList.toggle('on',on)})}
