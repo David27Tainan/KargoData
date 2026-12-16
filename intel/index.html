@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遊戲情報｜魔龍數據</title>
+<meta name="description" content="《楓之谷 Classic》冬季更新情報：全新組隊任務昏暗坑道、系統與職業平衡調整、幸福村聖誕活動、特級經驗值桑那，以及遊戲裡已出現的殘暴炎魔資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=49897ddc">
+<style>
+/* 遊戲情報頁：一個主題一頁，上方分頁＋左右切換，首頁有飄雪，右上角可播殘暴炎魔祭壇 BGM */
+:root{--it-night:#0E1630;--it-night2:#1A2550;--it-gold:#F2C36B;--it-gold2:#FCD49F;--it-ember:#FF9C00;--it-brown:#96462C;--it-ice:#82E6FF;--it-paper:#FBF3E4}
+body.kd-body{background:var(--it-night)}
+.it-bar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0B1128,#141D40);border-bottom:1px solid rgba(242,195,107,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.it-bar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 12px}
+.it-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.it-tabs::-webkit-scrollbar{display:none}
+.it-tab{flex:none;padding:14px 12px 12px;color:#C9D2EE;text-decoration:none;font-size:15px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.it-tab:hover{color:var(--it-gold2)}
+.it-tab[aria-current="true"]{color:var(--it-gold);border-bottom-color:var(--it-gold)}
+.it-bgm{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--it-gold);
+  background:rgba(255,255,255,.06);border:2px solid rgba(242,195,107,.6)}
+.it-bgm:hover{background:rgba(242,195,107,.16)}
+.it-bgm:focus-visible{outline:2px solid var(--it-ice);outline-offset:2px}
+.it-bgm svg{width:20px;height:20px}
+.it-bgm .slash{display:block}
+.it-bgm.on{border-color:var(--it-gold);box-shadow:0 0 12px rgba(255,156,0,.55)}
+.it-bgm.on .slash{display:none}
+.it-bgm.on svg .note{animation:it-bob 1.2s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes it-bob{50%{transform:translateY(-1.5px) rotate(-6deg)}}
+
+.it-stage{position:relative;overflow:hidden;min-height:80vh}
+.it-slide{display:none;animation:it-in .55s cubic-bezier(.2,.7,.2,1)}
+.it-slide.on{display:block}
+.it-slide.from-left{animation-name:it-in-l}
+@keyframes it-in{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes it-in-l{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.it-slide{animation:none!important}.it-bgm.on svg .note{animation:none}}
+.it-arrow{position:fixed;top:50%;z-index:15;width:44px;height:72px;margin-top:-36px;border:0;background:rgba(14,22,48,.72);color:var(--it-gold);font-size:28px;cursor:pointer;border:1px solid rgba(242,195,107,.4)}
+.it-arrow:hover{background:rgba(242,195,107,.2)}
+.it-prev{left:0;border-radius:0 10px 10px 0}.it-next{right:0;border-radius:10px 0 0 10px}
+@media(max-width:900px){.it-arrow{display:none}}
+
+/* 首頁 */
+.it-home{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:radial-gradient(ellipse at 50% 0%,#2D3E86 0%,#16204A 45%,#0B1128 100%);overflow:hidden}
+.it-home canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.it-home-in{position:relative;z-index:1;padding:48px 16px 56px;max-width:900px}
+.it-kicker{display:inline-block;padding:4px 14px;border:1px solid rgba(242,195,107,.6);border-radius:999px;color:var(--it-gold2);font-size:13px;letter-spacing:.2em}
+.it-home h1{margin:18px 0 6px;font-family:var(--kd-serif);font-size:clamp(40px,8vw,76px);line-height:1.05;letter-spacing:.06em;
+  background:linear-gradient(180deg,#FFF6DC 0%,var(--it-gold) 55%,var(--it-ember) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(255,156,0,.35))}
+.it-slogan{font-size:clamp(16px,2.6vw,22px);color:#E7ECFF;margin:0 0 6px}
+.it-date{color:var(--it-ice);font-size:14px;margin:0 0 30px}
+.it-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px;max-width:820px;margin:0 auto}
+.it-btn{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;font-size:14px;font-weight:700}
+.it-btn i{display:block;width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--it-gold);
+  box-shadow:0 0 0 4px rgba(242,195,107,.18),0 8px 22px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.it-btn:hover i{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 4px rgba(255,156,0,.35),0 0 26px rgba(255,156,0,.55)}
+.it-btn small{font-weight:400;color:#AEB9E0;font-size:12px;margin-top:-6px}
+
+/* 內頁 */
+.it-page{background:var(--it-paper);color:#2B2118;min-height:80vh}
+.it-hero{position:relative;color:#fff;background:#0B1128 center/cover no-repeat;padding:64px 16px 40px}
+.it-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,40,.25),rgba(11,17,40,.88))}
+.it-hero-in{position:relative;max-width:960px;margin:0 auto}
+.it-hero .it-no{font-family:var(--kd-mono);color:var(--it-gold);font-size:13px;letter-spacing:.3em}
+.it-hero h2{margin:6px 0 10px;font-family:var(--kd-serif);font-size:clamp(30px,5.5vw,48px);line-height:1.1;color:#FFF3D6;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+.it-hero p{margin:0;max-width:62ch;color:#E6EAF8;font-size:16px}
+.it-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.it-chip{background:rgba(242,195,107,.16);border:1px solid rgba(242,195,107,.55);color:var(--it-gold2);border-radius:6px;padding:4px 10px;font-size:13px}
+.it-body{max-width:960px;margin:0 auto;padding:28px 16px 56px}
+.it-body h3{font-family:var(--kd-serif);font-size:22px;color:var(--it-brown);margin:30px 0 12px;padding-left:12px;border-left:4px solid var(--it-ember)}
+.it-body h3:first-child{margin-top:0}
+.it-body p{margin:0 0 12px;line-height:1.75}
+.it-body ul{margin:0 0 12px;padding-left:1.2em;line-height:1.75}
+.it-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:720px){.it-cols{grid-template-columns:1fr}}
+.it-card{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(150,70,44,.08)}
+.it-card h4{margin:0 0 8px;font-size:16px;color:#2B2118}
+.it-card p:last-child,.it-card ul:last-child{margin-bottom:0}
+.it-story{font-family:var(--kd-serif);background:linear-gradient(180deg,#FFF9EC,#F7EAD0);border:1px solid #E2CFA6;border-radius:12px;padding:18px 22px;line-height:2;color:#4A3524}
+.it-story b{display:block;color:var(--it-brown);margin-bottom:6px}
+.it-shot{margin:0 0 12px;border-radius:10px;overflow:hidden;border:1px solid #E6D6B8;background:#0B1128}
+.it-shot{width:fit-content;max-width:100%}
+.it-shot img{display:block;max-width:100%;height:auto}
+.it-cols .it-shot{width:auto}.it-cols .it-shot img{margin:0 auto}
+.it-shot figcaption{background:#fff;color:#7A6650;font-size:13px;padding:6px 10px}
+.it-pix img{image-rendering:pixelated}
+.it-tblwrap{overflow-x:auto}
+.it-tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+.it-tbl th{background:#2B2118;color:var(--it-gold2);text-align:left;font-weight:500;padding:8px 10px;font-size:13px}
+.it-tbl td{padding:8px 10px;border-top:1px solid #EFE3CC;font-variant-numeric:tabular-nums}
+.it-tbl tr:nth-child(even) td{background:#FFFBF2}
+.it-tbl a{color:var(--it-brown)}
+.it-note{font-size:13px;color:#7A6650}
+.it-warn{background:#FFF1E0;border:1px solid #F2B56B;border-radius:10px;padding:10px 14px;font-size:14px;color:#7A3B12;margin:0 0 14px}
+.it-job{margin:0 0 14px}
+.it-job>b{display:inline-block;background:var(--it-brown);color:#FFF3D6;border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:8px}
+.it-job dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.it-job dt{font-weight:700;color:#2B2118}
+.it-job dd{margin:0;color:#4A3524}
+.it-job dd span{display:block}
+.it-new{display:inline-block;background:var(--it-ember);color:#fff;font-size:11px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.it-steps{counter-reset:s;list-style:none;padding:0}
+.it-steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.it-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--it-ember);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.it-items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.it-items li{background:#fff;border:1px solid #E6D6B8;border-radius:10px;padding:10px 12px}
+.it-items li a,.it-items li b{font-weight:700;color:var(--it-brown);display:block}
+.it-items li span{font-size:13px;color:#7A6650}
+.it-box{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.it-box summary{cursor:pointer;font-weight:700;color:var(--it-brown)}
+.it-box[open] summary{margin-bottom:10px}
+.zk-grid{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:18px;align-items:center;margin-bottom:14px}
+@media(max-width:720px){.zk-grid{grid-template-columns:1fr}}
+.zk-pic{margin:0;background:radial-gradient(circle,#5A1E0E,#1A0A06);border-radius:14px;padding:16px;display:grid;place-items:center;min-height:220px}
+.zk-pic img{max-width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(255,120,0,.55))}
+.zk-map{position:relative;border-radius:14px;overflow:hidden;border:1px solid #5A1E0E;margin:0 0 14px;background:#1A0A06}
+.zk-map img{display:block;width:100%;height:auto}
+.zk-pin,.zk-no{display:grid;place-items:center;border-radius:50%;font-family:var(--kd-serif);font-weight:700;font-style:normal;
+  color:var(--it-gold2);background:radial-gradient(circle at 35% 30%,#4A2414,#1E0C06);border:2px solid var(--it-gold);box-shadow:0 0 0 2px rgba(30,12,6,.55),0 0 10px rgba(255,156,0,.55)}
+.zk-pin{position:absolute;width:clamp(26px,4.4vw,40px);height:clamp(26px,4.4vw,40px);transform:translate(-50%,-50%);padding:0;cursor:pointer;font-size:clamp(14px,2.2vw,20px);transition:transform .15s,box-shadow .15s}
+.zk-pin:hover,.zk-pin:focus-visible,.zk-pin.on{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 3px rgba(255,156,0,.45),0 0 18px var(--it-ember);outline:none}
+.zk-no{width:24px;height:24px;font-size:13px;flex:none;border-width:1.5px;box-shadow:none}
+.zk-arm{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.zk-arm img{width:40px;height:40px;object-fit:contain;flex:none}
+.it-tbl tr.on td{background:#FFE9C2!important}
+.it-soon{display:grid;gap:12px}
+.it-soon li{list-style:none;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:14px 16px}
+.it-soon time{flex:none;font-family:var(--kd-mono);background:#2B2118;color:var(--it-gold2);border-radius:8px;padding:6px 10px;font-size:14px}
+.it-soon b{font-size:16px}
+.it-pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px dashed #D9C39A}
+.it-pager a{color:var(--it-brown);text-decoration:none;font-weight:700}
+.it-pager a:hover{text-decoration:underline}
+.kd-foot{background:var(--it-night);color:#8F9AC0;border-top:1px solid rgba(242,195,107,.25)}
+.kd-foot a{color:var(--it-gold2)}
+</style>
+</head>
+<body class="kd-body">
+<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../bosses/">野王</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/">攻略</a><a href="../intel/" aria-current="page">遊戲情報</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
+<div class="it-bar"><div class="it-bar-in">
+  <nav class="it-tabs" aria-label="情報分頁">
+    <a class="it-tab" href="#home">首頁</a>
+    <a class="it-tab" href="#dark">昏暗坑道</a>
+    <a class="it-tab" href="#balance">系統與職業平衡</a>
+    <a class="it-tab" href="#village">幸福村</a>
+    <a class="it-tab" href="#sauna">特級經驗值桑那</a>
+    <a class="it-tab" href="#zakum">殘暴炎魔</a>
+    <a class="it-tab" href="#soon">即將公開</a>
+  </nav>
+  <button class="it-bgm" type="button" aria-pressed="false" aria-label="背景音樂" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></g><path class="slash" d="M3 3l18 18" stroke-width="2.4"/></svg></button>
+  <audio id="itBgm" src="img/bgm.wav" loop preload="none"></audio>
+</div></div>
+
+<button class="it-arrow it-prev" type="button" aria-label="上一頁">‹</button>
+<button class="it-arrow it-next" type="button" aria-label="下一頁">›</button>
+
+<main class="it-stage">
+
+<!-- 首頁 -->
+<section class="it-slide" id="s-home" data-hash="home">
+  <div class="it-home"><canvas></canvas>
+    <div class="it-home-in">
+      <span class="it-kicker">冬季更新情報</span>
+      <h1>闇與火之冬</h1>
+      <p class="it-slogan">全新組隊任務「昏暗坑道」開放，幸福村的聖誕節也來了！</p>
+      <p class="it-date">2026/12/17 維護後陸續開放</p>
+      <div class="it-btns">
+        <a class="it-btn" href="#dark"><i style="background-image:url(img/dark_hero.png)"></i>昏暗坑道<small>組隊任務</small></a>
+        <a class="it-btn" href="#balance"><i style="background-image:url(img/balance_still.png)"></i>平衡調整<small>巫師・魔導士・格鬥家</small></a>
+        <a class="it-btn" href="#village"><i style="background-image:url(img/village_tree.png)"></i>幸福村<small>聖誕活動</small></a>
+        <a class="it-btn" href="#sauna"><i style="background-image:url(img/sauna_hero.png)"></i>特級桑那<small>掛機經驗</small></a>
+        <a class="it-btn" href="#zakum"><i style="background-image:url(../assets/mob/8800002.png);background-size:contain;background-repeat:no-repeat;background-color:#3A140A"></i>殘暴炎魔<small>尚未開放</small></a>
+        <a class="it-btn" href="#soon"><i style="background:radial-gradient(circle,#2D3E86,#0B1128);display:grid;place-items:center;font-style:normal;font-size:34px;color:var(--it-gold)">?</i>即將公開<small>12/24 起</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 昏暗坑道 -->
+<section class="it-slide" id="s-dark" data-hash="dark">
+  <div class="it-page">
+    <header class="it-hero" style="background-image:url(img/dark_hero.png)"><div class="it-hero-in">
+      <div class="it-no">01 ・ 組隊任務</div>
+      <h2>昏暗坑道</h2>
+      <p>廢棄礦坑最深處，永恆的火焰正逐漸減弱。點亮火盆、守住火光，四個人一起往黑暗深處前進。</p>
+      <div class="it-chips"><span class="it-chip">4 人組隊</span><span class="it-chip">普通 Lv.70+</span><span class="it-chip">困難 Lv.85+</span><span class="it-chip">獎勵：沉眠之闇披風</span></div>
+    </div></header>
+    <div class="it-body">
+      <div class="it-cols">
+        <div class="it-story"><b>冰原雪域自衛隊——冒險者招募</b>坑道上的燈火一盞盞地熄滅，黑暗已蔓延至坑道入口。自衛隊正在招募願意深入黑暗的冒險者。未做好準備者，將會被黑暗吞噬。但只要抱有堅持到底的決心、並召集願意同行的夥伴，便有機會觸及黑暗的根源，使永恆的火焰重燃。</div>
+        <figure class="it-shot"><img src="img/dark_bran.png" alt="冰原雪域的布蘭" loading="lazy"><figcaption>在冰原雪域找 NPC 布蘭接前置任務</figcaption></figure>
+      </div>
+
+      <h3>怎麼進去</h3>
+      <ol class="it-steps">
+        <li>到<b>冰原雪域</b>找 NPC <b>布蘭</b>，完成兩個前置任務：<b>[昏暗坑道] 黑暗湧現</b>、<b>[昏暗坑道] 最後的燈火</b>。</li>
+        <li>湊滿 <b>4 人</b>隊伍。</li>
+        <li>選難度入場：</li>
+      </ol>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>難度</th><th>入場等級</th><th>條件</th></tr></thead>
+        <tbody><tr><td>普通</td><td>Lv.70 以上</td><td>完成前置任務</td></tr><tr><td>困難</td><td>Lv.85 以上</td><td>完成前置任務</td></tr></tbody>
+      </table></div>
+      <p class="it-note">12/14 起已拿掉入場等級上限，高等角色也能進。</p>
+
+      <h3>核心機制：火光值</h3>
+      <div class="it-cols">
+        <div class="it-card"><ul>
+          <li>待在<b>光源旁邊</b>，火光值會慢慢上升。</li>
+          <li>離開光源，或周圍<b>沒有隊員</b>，火光值會下降。</li>
+          <li>火光值<b>夠高</b>：獲得火光的庇護，視野變大，還有能力加成。</li>
+          <li>火光值<b>太低</b>：視野變小，<b>不能用技能</b>，也不能操作機關。</li>
+          <li>靠近火盆<b>長按 NPC 對話／採集鍵</b>，填滿量表就能點亮火盆，讓它變成新的光源。</li>
+        </ul></div>
+        <div>
+          <figure class="it-shot"><img src="img/dark_gauge.png" alt="火光值量表三個階段" loading="lazy"><figcaption>火光值量表：火越大越安全</figcaption></figure>
+          <figure class="it-shot"><img src="img/dark_brazier.png" alt="點亮火盆" loading="lazy"><figcaption>長按採集鍵點亮火盆</figcaption></figure>
+        </div>
+      </div>
+
+      <h3>最終獎勵：沉眠之闇披風</h3>
+      <p>三種版本，基本能力一樣，差在最後一條。</p>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>版本</th><th>裝備等級</th><th>四屬性</th><th>特殊能力</th><th>卷軸次數</th><th>交易</th></tr></thead>
+        <tbody>
+          <tr><td>移速版</td><td>85</td><td>力、敏、智、幸 各 +1</td><td><b>移動速度 +10</b></td><td>5</td><td>無法交換</td></tr>
+          <tr><td>跳躍版</td><td>85</td><td>力、敏、智、幸 各 +1</td><td><b>跳躍力 +5</b></td><td>5</td><td>無法交換</td></tr>
+          <tr><td>迴避版</td><td>85</td><td>力、敏、智、幸 各 +1</td><td><b>迴避率 +15</b></td><td>5</td><td>無法交換</td></tr>
+        </tbody>
+      </table></div>
+      <p class="it-note">全職業都能穿。實際能力可能有小浮動，以遊戲內拿到的為準。</p>
+      <figure class="it-shot it-pix"><img src="img/dark_cape.png" alt="沉眠之闇披風三種版本" loading="lazy"></figure>
+      <nav class="it-pager"><a href="#home">‹ 首頁</a><a href="#balance">系統與職業平衡 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 系統與職業平衡 -->
+<section class="it-slide" id="s-balance" data-hash="balance">
+  <div class="it-page">
+    <header class="it-hero" style="background-image:url(img/balance_still.png)"><div class="it-hero-in">
+      <div class="it-no">02 ・ 系統與職業平衡調整</div>
+      <h2>火系法師加入「燒傷」</h2>
+      <p>巫師（火、毒）、魔導士（火、毒）的火屬性技能新增燒傷；格鬥家的鬥神附體冷卻變短，還多一個減傷被動。</p>
+      <div class="it-chips"><span class="it-chip">商店可買回</span><span class="it-chip">新狀態：燒傷</span><span class="it-chip">格鬥家新被動</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>系統改善</h3>
+      <div class="it-card"><p>商店新增<b>賣掉後可以再買回來</b>的功能。手滑賣錯東西不用哭了。</p></div>
+
+      <h3>新狀態「燒傷」</h3>
+      <div class="it-card"><ul>
+        <li>用<b>火屬性攻擊技能</b>打中敵人時，會讓敵人燒傷。</li>
+        <li>燒傷中的敵人會<b>固定一段時間扣一次血</b>，直到效果結束。</li>
+        <li>自己或<b>隊友</b>再去打燒傷中的敵人，燒傷扣血的<b>頻率會變快</b>。</li>
+      </ul></div>
+
+      <h3>職業調整</h3>
+      <p class="it-note">數字都是以技能最高等級來算。</p>
+      <div class="it-cols">
+        <div>
+          <div class="it-job"><b>巫師（火、毒）</b><dl>
+            <dt>火焰箭</dt><dd><span>可打敵人數 1 → <b>4</b></span><span>箭不再追蹤敵人</span><span>新增燒傷<i class="it-new">新</i></span></dd>
+          </dl></div>
+          <div class="it-job"><b>魔導士（火、毒）</b><dl>
+            <dt>末日烈焰</dt><dd><span>可打敵人數 6 → <b>8</b></span><span>攻擊範圍變大</span><span>施放延遲變短</span><span>新增燒傷<i class="it-new">新</i></span></dd>
+            <dt>火毒合擊</dt><dd><span>新增燒傷<i class="it-new">新</i></span></dd>
+            <dt>魔力激發</dt><dd><span>魔法攻擊力 140% → <b>150%</b></span></dd>
+          </dl></div>
+          <div class="it-job"><b>魔導士（冰、雷）</b><dl>
+            <dt>魔力激發</dt><dd><span>魔法攻擊力 140% → <b>150%</b></span></dd>
+          </dl></div>
+        </div>
+        <div>
+          <div class="it-job"><b>格鬥家</b><dl>
+            <dt>鬥神附體</dt><dd><span>冷卻 360 秒 → <b>240 秒</b></span><span>鬥神附體期間，蓄能激發一直保持滿能量</span></dd>
+            <dt>蓄能激發</dt><dd><span>最高等級 40 → <b>20</b>，滿級效果不變（等於省 20 點）</span></dd>
+            <dt>衝擊波</dt><dd><span>施放延遲變短</span><span>在不同地形放的攻擊範圍改善</span></dd>
+            <dt>無堅不摧<i class="it-new">新技能</i></dt><dd><span>被動，最高 15 級</span><span>一次被打掉<b>最大 HP 50% 以上</b>時，接下來 5 秒受到的傷害<b>減少 50%</b></span><span>冷卻 60 秒</span></dd>
+          </dl></div>
+          <figure class="it-shot"><img src="img/balance.webp" alt="平衡調整示意動畫" loading="lazy"></figure>
+        </div>
+      </div>
+      <nav class="it-pager"><a href="#dark">‹ 昏暗坑道</a><a href="#village">幸福村 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 幸福村 -->
+<section class="it-slide" id="s-village" data-hash="village">
+  <div class="it-page">
+    <header class="it-hero" style="background-image:url(img/village_tree.png)"><div class="it-hero-in">
+      <div class="it-no">03 ・ 聖誕活動</div>
+      <h2>幸福村</h2>
+      <p>克里夫邀請冒險者來幸福村過冬。聽說有一隻練習飛行的見習麋鹿被暴風雪吹落到村子裡……</p>
+      <div class="it-chips"><span class="it-chip">12/17 維護後 ～ 12/30 23:59</span><span class="it-chip">Lv.10 以上、完成一轉</span><span class="it-chip">第二章 12/24 開放</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>活動時間</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>項目</th><th>時間</th></tr></thead>
+        <tbody>
+          <tr><td>活動期間</td><td>2026/12/17 維護後 ～ 2026/12/30 23:59</td></tr>
+          <tr><td>劇情第一章</td><td>2026/12/17 維護後</td></tr>
+          <tr><td>劇情第二章</td><td>2026/12/24 00:00</td></tr>
+          <tr><td>聖誕節禮物</td><td>只有 2026/12/25 00:00 ～ 23:59，每個伺服器領一次</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>故事劇情</h3>
+      <div class="it-cols">
+        <div class="it-card"><ul>
+          <li>劇情走到一半，會拿到<b>閃亮的紅鼻子</b>（能用到 2027/01/14）。</li>
+          <li>全部劇情做完，會再拿到紀念道具<b>閃亮的紅鼻子</b>。</li>
+          <li>做完以後，回去找你幫過的人聊聊，可能會聽到不一樣的話……</li>
+        </ul></div>
+        <figure class="it-shot"><img src="img/village_cliff.png" alt="幸福村的克里夫" loading="lazy"><figcaption>幸福村的克里夫</figcaption></figure>
+      </div>
+      <figure class="it-shot it-pix" style="max-width:600px"><img src="img/village_rednose.png" alt="閃亮的紅鼻子" loading="lazy"><figcaption>閃亮的紅鼻子：左邊是劇情中拿到的限時版（力敏智幸各 +1，卷軸 5 次），右邊是紀念版</figcaption></figure>
+
+      <h3>每日任務</h3>
+      <p>都要先完成 <b>[聖誕節] 暴風雪過後</b> 才能接。每天各做一次。</p>
+      <div class="it-cols">
+        <div class="it-card"><h4>[聖誕節] 蒐集聖誕樹裝飾</h4><ul>
+          <li>打<b>等級範圍怪物</b>，把被怪撿走的聖誕樹裝飾搶回來。</li>
+          <li>獎勵：<b>聖誕節活動硬幣 15 個</b>、聖誕節裝飾包、聖誕花環、聖誕星、聖誕鈴各 1 個。</li>
+        </ul>
+        <p class="it-note">等級範圍怪物：角色等級 ±10 以內的怪。角色 65 等以上時，所有 55 等以上的怪都算。</p></div>
+        <div class="it-card"><h4>[聖誕節] 裝飾聖誕樹</h4><ul>
+          <li>獎勵：<b>聖誕禮物盒 1 個</b>。</li>
+          <li>第一次完成會解鎖 NPC <b>聖誕貓咪</b>的禮物盒每日領取和購買。</li>
+          <li>同一棵樹裝飾越多次，會變得越華麗。</li>
+        </ul></div>
+      </div>
+
+      <h3>怎麼裝飾聖誕樹</h3>
+      <ol class="it-steps">
+        <li>跟<b>魯迪</b>買聖誕樹裝飾（小電燈一個 300 楓幣）。</li>
+        <li>找<b>罐頭雪人、樹枝雪人、草帽雪人</b>其中一個說話，進入裝飾地圖。</li>
+        <li>把裝飾掛上樹。離開地圖時，裝飾會照原本物品欄的位置收回裝飾欄。</li>
+      </ol>
+      <p class="it-note">裝飾地圖裡撿不到別人丟的道具。</p>
+
+      <h3>硬幣商店（聖誕節活動硬幣）</h3>
+      <div class="it-cols">
+        <div class="it-tblwrap"><table class="it-tbl">
+          <thead><tr><th>商品</th><th>硬幣</th><th>可換次數</th></tr></thead>
+          <tbody>
+            <tr><td>經驗值 1.5 倍券（30 分鐘）</td><td>5</td><td>3</td></tr>
+            <tr><td>力量的紅鼻子 OK 繃 60%</td><td>2</td><td>3</td></tr>
+            <tr><td>敏捷的紅鼻子 OK 繃 60%</td><td>2</td><td>3</td></tr>
+            <tr><td>智力的紅鼻子 OK 繃 60%</td><td>2</td><td>3</td></tr>
+            <tr><td>幸運的紅鼻子 OK 繃 60%</td><td>2</td><td>3</td></tr>
+            <tr><td>紅鼻子專用增幅 OK 繃 10%</td><td>3</td><td>3</td></tr>
+            <tr><td>烤鰻魚 ×20</td><td>1</td><td>30</td></tr>
+            <tr><td>礦泉水 ×10</td><td>1</td><td>30</td></tr>
+            <tr><td>紅豆刨冰 ×5</td><td>1</td><td>30</td></tr>
+            <tr><td>棒冰棒 ×10</td><td>1</td><td>30</td></tr>
+            <tr><td>聖誕樹帽子交換券</td><td>20</td><td>1</td></tr>
+          </tbody>
+        </table></div>
+        <div>
+          <div class="it-card"><h4>紅鼻子 OK 繃是什麼？</h4><ul>
+            <li>只能用在<b>閃亮的紅鼻子</b>上，能用到 2027/01/13 23:59。</li>
+            <li>屬性 OK 繃 60%：成功就 +1 該屬性。</li>
+            <li>增幅 OK 繃 10%：成功就力、敏、智、幸各 +1。</li>
+          </ul></div>
+          <figure class="it-shot it-pix"><img src="img/village_coin.png" alt="聖誕節活動硬幣" loading="lazy"><figcaption>硬幣能在同世界自己的角色之間移動，用到 12/31 00:00</figcaption></figure>
+        </div>
+      </div>
+
+      <h3>楓幣商店（聖誕貓咪）</h3>
+      <div class="it-cols">
+        <div class="it-tblwrap"><table class="it-tbl">
+          <thead><tr><th>商品</th><th>楓幣</th></tr></thead>
+          <tbody>
+            <tr><td>閃亮的紅鼻子</td><td>50,000</td></tr>
+            <tr><td>紅鼻子專用增幅 OK 繃 10%</td><td>300,000</td></tr>
+            <tr><td>力量／敏捷／智力／幸運的紅鼻子 OK 繃 60%</td><td>各 100,000</td></tr>
+          </tbody>
+        </table></div>
+        <div class="it-tblwrap"><table class="it-tbl">
+          <thead><tr><th>聖誕禮物盒（每天第幾箱）</th><th>楓幣</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 箱</td><td>免費</td></tr><tr><td>第 2 箱</td><td>50,000</td></tr><tr><td>第 3 箱</td><td>100,000</td></tr>
+            <tr><td>第 4 箱</td><td>150,000</td></tr><tr><td>第 5 箱</td><td>300,000</td></tr><tr><td>第 6 箱</td><td>450,000</td></tr>
+            <tr><td>第 7 箱</td><td>600,000</td></tr><tr><td>第 8 箱</td><td>900,000</td></tr><tr><td>第 9 箱</td><td>1,200,000</td></tr>
+            <tr><td>第 10 箱</td><td>1,500,000</td></tr>
+          </tbody>
+        </table>
+        <p class="it-note">每天最多買 10 箱，每天重置。10 箱全買要 5,250,000 楓幣。禮物盒能用到 12/30 23:59，打開隨機拿道具。</p></div>
+      </div>
+
+      <h3>獎勵展示</h3>
+      <figure class="it-shot it-pix"><img src="img/village_rewards.png" alt="幸福村獎勵展示" loading="lazy"><figcaption>雪板系列（矛，攻擊 +18～+66）、冷凍金槍魚、噗通噗通聖誕節椅子、魯迪的帽子／衣服、聖誕契約名牌戒指／聊天戒指</figcaption></figure>
+      <nav class="it-pager"><a href="#balance">‹ 系統與職業平衡</a><a href="#sauna">特級經驗值桑那 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 特級經驗值桑那 -->
+<section class="it-slide" id="s-sauna" data-hash="sauna">
+  <div class="it-page">
+    <header class="it-hero" style="background-image:url(img/sauna_hero.png)"><div class="it-hero-in">
+      <div class="it-no">04 ・ 限時設施</div>
+      <h2>特級經驗值桑那</h2>
+      <p>奇幻村地底發現了神秘能量源，只要待在旁邊就能拿經驗值。豪清雙的特級桑那，試營運開張！</p>
+      <div class="it-chips"><span class="it-chip">12/17 維護後 ～ 2027/02/17 23:59</span><span class="it-chip">Lv.30 以上、完成二轉</span><span class="it-chip">每 5 秒拿經驗</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>怎麼用</h3>
+      <div class="it-cols">
+        <ol class="it-steps">
+          <li>到奇幻村找<b>旅館服務員</b>，選「特級經驗值桑那房」，可以看剩餘時間和本週還能儲值幾次。</li>
+          <li>先<b>儲值使用時間</b>（下面說明）。</li>
+          <li>選「進入特級經驗值桑那房」。待在裡面<b>每 5 秒</b>拿一次照等級計算的經驗，直到時間用完或升到等級上限。</li>
+        </ol>
+        <figure class="it-shot"><img src="img/sauna_npc.png" alt="旅館服務員對話" loading="lazy"></figure>
+      </div>
+
+      <h3>儲值時間</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>方法</th><th>一次加多久</th><th>限制</th></tr></thead>
+        <tbody>
+          <tr><td>花楓幣</td><td>30 分鐘</td><td>每週最多 7 次（一週最多 3.5 小時）。價格看角色等級，同一週越儲越貴。每週四 00:00 重置。</td></tr>
+          <tr><td>特級經驗值桑那使用券</td><td>30 分鐘</td><td>不花楓幣、不佔每週次數</td></tr>
+        </tbody>
+      </table></div>
+      <div class="it-warn">時間和次數都<b>綁角色</b>。儲值前先確認登入的是要掛桑那的那隻角色！</div>
+      <figure class="it-shot it-pix" style="max-width:580px"><img src="img/sauna_ticket.png" alt="特級經驗值桑那使用券" loading="lazy"><figcaption>使用券能用到 2027/02/18 00:00。活動結束後剩下的時間會作廢。</figcaption></figure>
+      <nav class="it-pager"><a href="#village">‹ 幸福村</a><a href="#zakum">殘暴炎魔 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 殘暴炎魔 -->
+<section class="it-slide" id="s-zakum" data-hash="zakum">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 70% 30%,#7A2A0E 0%,#2A0D06 55%,#0B0504 100%)"><div class="it-hero-in">
+      <div class="it-no">05 ・ 首領情報</div>
+      <h2>殘暴炎魔</h2>
+      <p>右上角的音符按鈕可以播放殘暴炎魔的背景音樂。首領的資料已經在遊戲裡了，但地圖和前置任務還沒放進來，現在還打不到。</p>
+      <div class="it-chips"><span class="it-chip">Lv.140</span><span class="it-chip">3 個階段＋8 隻手臂</span><span class="it-chip">尚未開放</span></div>
+    </div></header>
+    <div class="it-body">
+      <div class="it-warn">以下是遊戲裡已經有的資料，正式開放時數值可能會調整。</div>
+      <div class="zk-grid"><figure class="zk-pic"><img src="../assets/mob/8800002.png" alt="殘暴炎魔" loading="lazy"></figure><div><table class="it-tbl"><thead><tr><th>本體</th><th>HP</th><th>物防</th><th>魔防</th><th>經驗</th></tr></thead><tbody><tr><td><a href="../mobs/?id=8800000">第一階段</a></td><td>66,000,000</td><td>1000</td><td>1100</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800001">第二階段</a></td><td>88,000,000</td><td>1100</td><td>1300</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800002">第三階段</a></td><td>110,000,000</td><td>1200</td><td>1500</td><td>7,000,000</td></tr></tbody></table><p class="it-note">三個階段都是 Lv.140。經驗只寫在第三階段。</p><p><b>本體招式：</b>一招會把玩家 HP、MP 打到剩 1；會封印、落石暈眩；會開物理無效、魔法無效、回血，還會召喚。</p></div></div><h3>手臂的位置</h3><p class="it-note">滑鼠移到數字上（手機點一下），下面表格會標出是哪一隻。</p><div class="zk-map"><img src="img/zakum_arms.webp" alt="殘暴炎魔祭壇與 8 隻手臂的位置" loading="lazy"><button type="button" class="zk-pin" data-arm="1" style="left:20.11%;top:70.06%" aria-label="手臂 1：全畫面魔法攻擊；另一招會燒掉 MP（300）">1</button><button type="button" class="zk-pin" data-arm="2" style="left:20.17%;top:51.17%" aria-label="手臂 2：全畫面魔法攻擊；另一招會燒掉 MP（500）">2</button><button type="button" class="zk-pin" data-arm="3" style="left:21.16%;top:30.36%" aria-label="手臂 3：火屬性範圍攻擊、放毒霧">3</button><button type="button" class="zk-pin" data-arm="4" style="left:28.78%;top:15.71%" aria-label="手臂 4：從天上掉下來的冰柱、雷屬性攻擊">4</button><button type="button" class="zk-pin" data-arm="5" style="left:70.85%;top:63.59%" aria-label="手臂 5：對玩家施放封印、黑暗、詛咒、虛弱">5</button><button type="button" class="zk-pin" data-arm="6" style="left:70.85%;top:44.48%" aria-label="手臂 6：提升全體物攻／魔攻／物防／魔防，還會幫自己回血">6</button><button type="button" class="zk-pin" data-arm="7" style="left:68.63%;top:27.60%" aria-label="手臂 7：大範圍石柱攻擊">7</button><button type="button" class="zk-pin" data-arm="8" style="left:61.81%;top:15.71%" aria-label="手臂 8：撞擊地面，全畫面攻擊">8</button></div><details class="it-box" open><summary>8 隻手臂</summary><div class="it-tblwrap"><table class="it-tbl"><thead><tr><th>手臂</th><th>HP</th><th>物防</th><th>魔防</th><th>屬性</th><th>招式</th></tr></thead><tbody><tr data-arm="1"><td><span class="zk-arm"><i class="zk-no">1</i><img src="../assets/mob/8800003.png" alt="" loading="lazy"><a href="../mobs/?id=8800003">手臂 1</a></span></td><td>33,000,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（300）</td></tr><tr data-arm="2"><td><span class="zk-arm"><i class="zk-no">2</i><img src="../assets/mob/8800004.png" alt="" loading="lazy"><a href="../mobs/?id=8800004">手臂 2</a></span></td><td>33,000,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（500）</td></tr><tr data-arm="3"><td><span class="zk-arm"><i class="zk-no">3</i><img src="../assets/mob/8800005.png" alt="" loading="lazy"><a href="../mobs/?id=8800005">手臂 3</a></span></td><td>22,000,000</td><td>800</td><td>950</td><td>火抗、冰弱、毒免</td><td>火屬性範圍攻擊、放毒霧</td></tr><tr data-arm="4"><td><span class="zk-arm"><i class="zk-no">4</i><img src="../assets/mob/8800006.png" alt="" loading="lazy"><a href="../mobs/?id=8800006">手臂 4</a></span></td><td>22,000,000</td><td>800</td><td>950</td><td>冰抗、雷抗、火弱</td><td>從天上掉下來的冰柱、雷屬性攻擊</td></tr><tr data-arm="5"><td><span class="zk-arm"><i class="zk-no">5</i><img src="../assets/mob/8800007.png" alt="" loading="lazy"><a href="../mobs/?id=8800007">手臂 5</a></span></td><td>27,500,000</td><td>1050</td><td>1050</td><td>—</td><td>對玩家施放封印、黑暗、詛咒、虛弱</td></tr><tr data-arm="6"><td><span class="zk-arm"><i class="zk-no">6</i><img src="../assets/mob/8800008.png" alt="" loading="lazy"><a href="../mobs/?id=8800008">手臂 6</a></span></td><td>30,000,000</td><td>1050</td><td>1050</td><td>—</td><td>提升全體物攻／魔攻／物防／魔防，還會幫自己回血</td></tr><tr data-arm="7"><td><span class="zk-arm"><i class="zk-no">7</i><img src="../assets/mob/8800009.png" alt="" loading="lazy"><a href="../mobs/?id=8800009">手臂 7</a></span></td><td>25,300,000</td><td>1050</td><td>750</td><td>—</td><td>大範圍石柱攻擊</td></tr><tr data-arm="8"><td><span class="zk-arm"><i class="zk-no">8</i><img src="../assets/mob/8800010.png" alt="" loading="lazy"><a href="../mobs/?id=8800010">手臂 8</a></span></td><td>25,300,000</td><td>1050</td><td>750</td><td>—</td><td>撞擊地面，全畫面攻擊</td></tr></tbody></table></div></details><h3>祭品材料（遊戲裡已經有）</h3><ul class="it-items"><li><a href="../items/?id=4001017">火焰之眼</a><span>把被封印的殘暴炎魔樹的種子人工製作。用於殘暴炎魔祭壇祭品的材料。</span></li><li><a href="../items/?id=4001018">火石的母礦</a><span>擁有火焰的礦石母礦。為殘暴炎魔祭壇所使用的祭品材料。</span></li><li><a href="../items/?id=4031061">火石母礦碎片</a><span>有火焰礦石母礦的碎片。</span></li><li><a href="../items/?id=4031062">火山的心臟</a><span>含有提煉祭品所需的火山熾熱氣息。</span></li></ul>
+      <h3>還缺什麼</h3>
+      <div class="it-card"><ul>
+        <li>NPC <b>阿杜比斯</b>和祭壇的對話已經在遊戲裡了。</li>
+        <li>長老的前置任務還沒有。</li>
+        <li>炎魔的入口和祭壇地圖還沒有。</li>
+      </ul></div>
+      <nav class="it-pager"><a href="#sauna">‹ 特級經驗值桑那</a><a href="#soon">即將公開 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 即將公開 -->
+<section class="it-slide" id="s-soon" data-hash="soon">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 50% 0%,#2D3E86 0%,#16204A 50%,#0B1128 100%)"><div class="it-hero-in">
+      <div class="it-no">06 ・ 預告</div>
+      <h2>即將公開</h2>
+      <p>這些內容官方還沒放出細節，公開後這裡會補上。</p>
+    </div></header>
+    <div class="it-body">
+      <ul class="it-soon">
+        <li><time>12/24</time><b>牧羊場的迎新年</b></li>
+        <li><time>12/31</time><b>冒險家戒指 覺醒</b></li>
+        <li><time>12/31</time><b>侵蝕地帶調查</b></li>
+        <li><time>12/31</time><b>神秘活動</b></li>
+        <li><time>01/21</time><b>福氣滿滿紅燈籠祭</b></li>
+      </ul>
+      <nav class="it-pager"><a href="#zakum">‹ 殘暴炎魔</a><a href="#home">回首頁 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="kd-foot" role="contentinfo">《楓之谷 Classic》冬季更新情報 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.it-slide'));
+  var keys=slides.map(function(s){return s.dataset.hash});
+  var tabs=[].slice.call(document.querySelectorAll('.it-tab'));
+  var cur=-1;
+  function show(i,fromHash){
+    if(i<0||i>=slides.length||i===cur)return;
+    var back=cur>=0&&i<cur;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('from-left',k===i&&back)});
+    tabs.forEach(function(t){t.setAttribute('aria-current',t.getAttribute('href')==='#'+keys[i]?'true':'false')});
+    var on=tabs.filter(function(t){return t.getAttribute('aria-current')==='true'})[0];
+    if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+    cur=i;
+    if(!fromHash&&location.hash!=='#'+keys[i])history.replaceState(null,'','#'+keys[i]);
+    if(cur>0)window.scrollTo(0,0);
+    snow(i===0);
+  }
+  function fromHash(){var k=(location.hash||'#home').slice(1);var i=keys.indexOf(k);show(i<0?0:i,true)}
+  window.addEventListener('hashchange',fromHash);
+  document.querySelector('.it-prev').onclick=function(){show(cur-1)};
+  document.querySelector('.it-next').onclick=function(){show(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+    if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);
+  });
+  var sx=null,sy=null;
+  document.querySelector('.it-stage').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.querySelector('.it-stage').addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){
+      if(e.target.closest&&e.target.closest('.it-tblwrap,.it-tabs'))return;
+      show(cur+(dx<0?1:-1));
+    }
+  },{passive:true});
+
+  // 飄雪（只在首頁跑）
+  var cv=document.querySelector('.it-home canvas'),cx=cv.getContext('2d'),flakes=[],raf=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio}
+  function seed(){flakes=[];for(var i=0;i<120;i++)flakes.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.15+Math.random()*.5,w:Math.random()*6.28})}
+  function frame(){
+    var W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+    flakes.forEach(function(f){f.y+=f.v/H*devicePixelRatio*2;f.w+=.01;if(f.y>1){f.y=-.02;f.x=Math.random()}
+      cx.beginPath();cx.arc((f.x+Math.sin(f.w)*.01)*W,f.y*H,f.r*devicePixelRatio,0,6.283);cx.fill()});
+    raf=requestAnimationFrame(frame);
+  }
+  function snow(on){cancelAnimationFrame(raf);if(on&&!still){size();if(!flakes.length)seed();frame()}}
+  window.addEventListener('resize',function(){if(cur===0)size()});
+
+  // BGM
+  var bt=document.querySelector('.it-bgm'),au=document.getElementById('itBgm');
+  au.volume=.45;
+  function ui(on){bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on?'true':'false');bt.title=on?'關閉背景音樂':'播放背景音樂'}
+  bt.onclick=function(){if(au.paused){au.play().then(function(){ui(true)}).catch(function(){ui(false)})}else{au.pause();ui(false)}};
+
+  // 炎魔手臂：數字 ↔ 表格列互相標示
+  function arm(n,on){document.querySelectorAll('[data-arm="'+n+'"]').forEach(function(e){e.classList.toggle('on',on)})}
+  document.querySelectorAll('.zk-pin').forEach(function(b){
+    var n=b.dataset.arm;
+    b.addEventListener('mouseenter',function(){arm(n,true)});b.addEventListener('mouseleave',function(){arm(n,false)});
+    b.addEventListener('focus',function(){arm(n,true)});b.addEventListener('blur',function(){arm(n,false)});
+    b.addEventListener('click',function(){var r=document.querySelector('tr[data-arm="'+n+'"]');arm(n,true);if(r)r.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){arm(n,false)},1800)});
+  });
+  document.querySelectorAll('tr[data-arm]').forEach(function(r){var n=r.dataset.arm;
+    r.addEventListener('mouseenter',function(){arm(n,true)});r.addEventListener('mouseleave',function(){arm(n,false)})});
+  fromHash();
+})();
+</script>
+</body>
+</html>
