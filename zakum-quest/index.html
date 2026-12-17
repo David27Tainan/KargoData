@@ -67,6 +67,7 @@ html{scroll-padding-top:56px}
   background:radial-gradient(circle at 35% 30%,#4A2414,#1E0C06);border:2px solid var(--zq-gold);font-family:var(--kd-serif)}
 .zq-route b{color:#2B2118}
 .zq-route small{display:block;color:#7A6650;font-size:13px}
+.zq-route small.cnt{display:table;margin-top:4px;padding:1px 8px;border-radius:999px;background:#2B2118;color:var(--zq-gold2);font-size:12px}
 .zq-tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;border:1px solid}
 .zq-tag.k{border-color:var(--zq-key);background:#FCE6E3}.zq-tag.d{border-color:var(--zq-doc);background:#E3F5E8}.zq-tag.s{border-color:#8C847A;color:#615A52;background:#F2EEE8;font-weight:400}
 .zq-short{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#2B2118;color:var(--zq-gold2);border-radius:12px;padding:12px 14px;font-size:14px}
@@ -88,7 +89,7 @@ html{scroll-padding-top:56px}
   <h1>殘暴炎魔前置任務</h1>
   <p>想見殘暴炎魔，要先做出祭品「火焰之眼」。整個前置分三個階段，第一階段的廢礦洞窟最花時間，這頁教你怎麼走最快。</p>
   <div class="zq-flow">
-    <div class="zq-step"><b>接任務</b><span>冰原雪域長老公館，找自己職業的長老</span></div>
+    <div class="zq-step"><b>接任務</b><span>冰原雪域長老公館，找自己職業的轉職官（50 級以上）</span></div>
     <div class="zq-step"><b>第 1 階段</b><span>廢礦洞窟調查，每天 3 次</span><div class="got"><i class="zq-ic" style="width:26px;height:24px;background:url(../assets/item_0.png) -4047px -3288px"></i>火石母礦碎片</div></div>
     <div class="zq-step"><b>第 2 階段</b><span>殘暴炎魔地城，每天 3 次</span><div class="got"><i class="zq-ic" style="width:26px;height:32px;background:url(../assets/item_0.png) -7px -3324px"></i>火山的心臟</div></div>
     <div class="zq-step"><b>第 3 階段</b><span>交 30 個殭屍的金齒，請人冶煉</span><div class="got"><i class="zq-ic" style="width:28px;height:31px;background:url(../assets/item_0.png) -726px -3164px"></i>火焰之眼</div></div>
@@ -104,10 +105,11 @@ html{scroll-padding-top:56px}
   <h2>怎麼開始</h2>
   <p class="sub">全部在冰原雪域的廢棄礦坑附近進行</p>
   <ol>
-    <li>到<b>冰原雪域長老公館</b>，跟自己職業的長老接前置任務。</li>
+    <li>到<b>冰原雪域長老公館</b>，跟自己職業的轉職官接前置任務。<b>要 50 級以上</b>才會被認可。</li>
     <li>組隊。<b>一個人的隊伍也可以</b>，但隊伍裡每個人都要接過長老的任務。</li>
     <li>由<b>隊長</b>跟 NPC <b>阿杜比斯</b>說話，選要挑戰的階段。</li>
   </ol>
+  <div class="zq-warn"><b>手機版不能玩：</b>第 1 階段（廢礦調查）和遠征隊，手機版玩家都不能參加，要用電腦。</div>
   <div class="zq-wrap"><table class="zq-tbl">
     <thead><tr><th>階段</th><th>做什麼</th><th>拿到</th><th>每天次數</th></tr></thead>
     <tbody>
@@ -179,27 +181,43 @@ html{scroll-padding-top:56px}
 
 <section id="route">
   <h2>建議路線（鑰匙＋卷軸都要）</h2>
-  <p class="sub">「捷徑」代表礦洞裡有直接回到入口的路</p>
+  <p class="sub">「捷」代表礦洞裡有直接回到入口的路；「→」後面是會直接傳過去的地方</p>
+  <div class="zq-cols" style="margin-bottom:14px">
+    <div class="zq-card"><h4>路線 A：鑰匙＋秘笈都要</h4><p>走完 30 張秘笈和 7 把鑰匙。右邊的數字是「走到這裡大概有多少」，箱子不一定每次都給鑰匙，以實際為準。</p></div>
+    <div class="zq-card"><h4>路線 B：只要鑰匙</h4><p>只走有<b class="k">紅底編號</b>的礦洞，最快湊滿 7 把。沒有秘笈，拿不到廢礦區移動卷軸。</p></div>
+  </div>
+  <h3>路線 A：鑰匙＋秘笈（建議）</h3>
   <div class="zq-short">
-    <span>外側 3 張</span><em>→</em><span>2 捷</span><em>→</em><span>3 捷</span><em>→</em><span>4</span><em>→</em><span>5-1</span><em>→</em><span>6</span><em>→</em><span>8</span><em>→</em><span>13</span><em>→</em><span>14-1</span><em>→</em><span>15 捷</span><em>→</em><span>1 右上</span><em>→</em><span>7-1（16-2、16-3）</span><em>→</em><span>9 捷</span><em>→</em><span>12 捷</span><em>→</em><span>11</span><em>→</em><span>10</span><em>→</em><span>16-2、16-3</span><em>→</em><span>16-4 或 16-6</span><em>→</em><span>16-5 開寶箱</span>
+    <span>外側</span><em>→</em><span>2 捷</span><em>→</em><span>3 捷</span><em>→</em><span>4 → 5-1</span><em>→</em><span>6</span><em>→</em><span>8 → 13-1</span><em>→</em><span>13 → 14-1</span><em>→</em><span>15 捷</span><em>→</em><span>1 → 7-1</span><em>→</em><span>7 → 16-2、16-3</span><em>→</em><span>9 捷</span><em>→</em><span>12 捷</span><em>→</em><span>11</span><em>→</em><span>10</span><em>→</em><span>16 收尾</span>
   </div>
   <ol class="zq-route" style="margin-top:14px">
-    <li><div><b>外側地圖</b>：先敲地上的石頭，拿 3 張秘笈。</div></li>
-    <li><div><b>2 號</b>：左岩 ×1<span class="zq-tag d">秘笈</span><small>2、3 號裡面的路都會回到入口。</small></div></li>
-    <li><div><b>3 號</b>：3-1 左岩 ×1、3-2 左岩 ×2<span class="zq-tag d">秘笈</span></div></li>
-    <li><div><b>4 號</b>：4-1 沒東西；4-2 右岩 ×1，另一個右岩<span class="zq-tag k">鑰匙</span><small>裡面會傳到 5-1。</small></div></li>
-    <li><div><b>5 號</b>：5-1 左岩 ×1 → <b>6 號</b>：6-1 左岩 ×1<span class="zq-tag d">秘笈</span></div></li>
-    <li><div><b>8 號</b>：8-1 左岩、右岩各 1；8-2 沒東西<span class="zq-tag d">秘笈</span><small>打完如果在很深的地方，可以從 8-2 左上角快速傳到 13-1。</small></div></li>
-    <li><div><b>13 號</b>：13-1 左岩 ×2<span class="zq-tag d">秘笈</span><small>裡面會快速傳到 14-1。</small></div></li>
-    <li><div><b>14 號</b>：14-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>有回入口的捷徑。</small></div></li>
-    <li><div><b>15 號</b>：15-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>有回入口的捷徑。</small></div></li>
-    <li><div><b>1 號</b>：1-1 左岩 ×1、1-2 左岩 ×1<span class="zq-tag d">秘笈</span><small>右上角可以快速去 7-1，右下角回到最外層。</small></div></li>
-    <li><div><b>7 號</b>：7-1 左岩 ×1；7-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span><small>裡面會通到 16 號。可以先去 16-2（左箱）、16-3（右箱）打鑰匙，被傳出來就去 9 號。</small></div></li>
-    <li><div><b>9 號</b>：9-1 右岩 ×1；9-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>有回入口的捷徑。</small></div></li>
-    <li><div><b>12 號</b>：12-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>有回入口的捷徑。</small></div></li>
-    <li><div><b>11 號</b>：11-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>打完直接回頭。</small></div></li>
-    <li><div><b>10 號</b>：10-1 左岩 ×1、10-2 左岩 ×2<span class="zq-tag d">秘笈</span></div></li>
-    <li><div><b>16 號</b>：這時至少有 4 把鑰匙、29 張秘笈。16-2、16-3 還沒拿到鑰匙就繼續打 → 16-4 或 16-6 左岩擇一 → 16-5 打完開大寶箱。</div></li>
+    <li><div><b>外側地圖</b>：先敲地上的 3 個左岩<span class="zq-tag d">秘笈</span><small class="cnt">鑰匙 0 ・ 秘笈 3</small></div></li>
+    <li><div><b>2 號</b>：2-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>裡面的路會回到入口。</small><small class="cnt">鑰匙 0 ・ 秘笈 4</small></div></li>
+    <li><div><b>3 號</b>：3-1 左岩 ×1、3-2 左岩 ×2<span class="zq-tag d">秘笈</span><small>裡面的路會回到入口。</small><small class="cnt">鑰匙 0 ・ 秘笈 7</small></div></li>
+    <li><div><b>4 號</b>：4-1 沒東西；4-2 兩個右岩，一個<span class="zq-tag d">秘笈</span>一個<span class="zq-tag k">鑰匙</span><small>打完會直接傳到 5-1。</small><small class="cnt">鑰匙 1 ・ 秘笈 8</small></div></li>
+    <li><div><b>5 號、6 號</b>：5-1 左岩 ×1 → 6-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>5、6 在右上角，相鄰。</small><small class="cnt">鑰匙 1 ・ 秘笈 10</small></div></li>
+    <li><div><b>8 號</b>：8-1 左岩、右岩各 1；8-2 沒東西<span class="zq-tag d">秘笈</span><small>從 8-2 左上角直接傳到 13-1，不用走回去。</small><small class="cnt">鑰匙 1 ・ 秘笈 12</small></div></li>
+    <li><div><b>13 號</b>：13-1 左岩 ×2<span class="zq-tag d">秘笈</span><small>打完會直接傳到 14-1。</small><small class="cnt">鑰匙 1 ・ 秘笈 14</small></div></li>
+    <li><div><b>14 號</b>：14-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 2 ・ 秘笈 15</small></div></li>
+    <li><div><b>15 號</b>：15-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 2 ・ 秘笈 16</small></div></li>
+    <li><div><b>1 號</b>：1-1 左岩 ×1、1-2 左岩 ×1<span class="zq-tag d">秘笈</span><small>打完從右上角直接去 7-1。</small><small class="cnt">鑰匙 2 ・ 秘笈 18</small></div></li>
+    <li><div><b>7 號</b>：7-1 左岩 ×1；7-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span><small>裡面通到 16 號：順路先打 16-2（左箱）、16-3（右箱）。被箱子傳出去也沒關係，直接去 9 號。</small><small class="cnt">鑰匙 2～4 ・ 秘笈 21</small></div></li>
+    <li><div><b>9 號</b>：9-1 右岩 ×1；9-2 左岩、右岩各 1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 3～5 ・ 秘笈 24</small></div></li>
+    <li><div><b>12 號</b>：12-1 左岩 ×1<span class="zq-tag d">秘笈</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 3～5 ・ 秘笈 25</small></div></li>
+    <li><div><b>11 號</b>：11-1 左岩 ×1<span class="zq-tag d">秘笈</span>、左箱 ×1<span class="zq-tag k">鑰匙</span><small>打完直接走回頭。</small><small class="cnt">鑰匙 4～6 ・ 秘笈 26</small></div></li>
+    <li><div><b>10 號</b>：10-1 左岩 ×1、10-2 左岩 ×2<span class="zq-tag d">秘笈</span><small class="cnt">鑰匙 4～6 ・ 秘笈 29</small></div></li>
+    <li><div><b>16 號收尾</b>：16-2、16-3 還沒拿到鑰匙的再打 → 16-4 或 16-6 的左岩打一個<span class="zq-tag d">第 30 張</span> → 16-5 打左箱和唯一岩石<span class="zq-tag k">鑰匙</span>，湊滿 7 把就丟到大寶箱上。<small class="cnt">鑰匙 7 ・ 秘笈 30</small></div></li>
+  </ol>
+  <h3>路線 B：只要鑰匙</h3>
+  <div class="zq-short">
+    <span>11</span><em>→</em><span>9 捷</span><em>→</em><span>14 捷</span><em>→</em><span>4 → 5-1</span><em>→</em><span>7 → 16</span><em>→</em><span>16-2</span><em>→</em><span>16-3</span><em>→</em><span>16-5 開寶箱</span>
+  </div>
+  <ol class="zq-route" style="margin-top:14px">
+    <li><div><b>11 號</b>：11-1 左箱<span class="zq-tag k">鑰匙</span><small>離入口最近，打完走回頭。</small><small class="cnt">鑰匙 1</small></div></li>
+    <li><div><b>9 號</b>：9-2 左箱<span class="zq-tag k">鑰匙</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 2</small></div></li>
+    <li><div><b>14 號</b>：14-1 左箱<span class="zq-tag k">鑰匙</span><small>走捷徑回入口。</small><small class="cnt">鑰匙 3</small></div></li>
+    <li><div><b>4 號</b>：4-2 有鑰匙的右岩<span class="zq-tag k">鑰匙</span><small>打完傳到 5-1，從右上角往下走到 7 號。</small><small class="cnt">鑰匙 4</small></div></li>
+    <li><div><b>7 號 → 16 號</b>：16-2 左箱、16-3 右箱、16-5 左箱和唯一岩石<span class="zq-tag k">鑰匙</span><small>16-5 有兩個機會，多一把備用。</small><small class="cnt">鑰匙 7</small></div></li>
   </ol>
 </section>
 
@@ -236,7 +254,9 @@ html{scroll-padding-top:56px}
   <div class="zq-card"><ul>
     <li>要完成第 3 階段，而且身上有<b>火焰之眼</b>才能進去。</li>
     <li>祭壇<b>每週只能進 1 次</b>。</li>
-    <li>要先組「殘暴炎魔遠征隊」。<b>在哪個頻道打，官方還沒公布。</b></li>
+    <li>要先組「殘暴炎魔遠征隊」，<b>至少 5 人</b>才能進場。遠征隊最多 30 人（最多 5 隊）。</li>
+    <li><b>在哪個頻道打，官方還沒公布。</b></li>
+    <li><b>仇恨機制：</b>被炎魔盯上的人，受到的傷害會變高；但他打炎魔的傷害也會變高。</li>
   </ul></div>
   <p style="margin-top:14px"><a href="../intel/#zakum" style="color:var(--zq-brown);font-weight:700">看殘暴炎魔本體與 8 隻手臂的資料 ›</a></p>
 </section>
