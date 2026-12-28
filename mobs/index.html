@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=49897ddc">
+<link rel="stylesheet" href="../assets/site.css?v=921ac4d2">
 <style>
 :root {
   color-scheme: light dark;
@@ -238,7 +238,7 @@ footer p { margin:4px 0; }
 </style>
 </head>
 <body>
-<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/" aria-current="page">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../bosses/">野王</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/">攻略</a><a href="../intel/">遊戲情報</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
+<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/" aria-current="page">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../tools/">工具</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/">攻略</a><a href="../intel/">遊戲情報</a><a class="kd-line" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener">官方 LINE</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
 <div class="wrap">
 <header>
   <h1>怪物資料庫</h1>
@@ -542,6 +542,17 @@ function detailHTML(m){
   if (m.rv && m.rv.length) {
     out += `<div class="sec"><h3>死後召喚</h3><div class="pillrow">${m.rv.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div></div>`;
   }
+  if (m.sk && m.sk.length) {
+    // 5163：招式與召喚小怪（目前只有殘暴炎魔有資料）
+    out += `<div class="sec"><h3>招式</h3><div class="pillrow">${m.sk.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div></div>`;
+  }
+  if (m.sm && m.sm.length) {
+    out += `<div class="sec"><h3>戰鬥中召喚</h3><div class="pillrow">${m.sm.map(([id,name,hp,n,sec]) =>
+      `<a class="pill link" href="?id=${id}">${esc(name)} ×${n}（${hp >= 99 ? '開打後就會叫' : `血量剩 ${hp}% 以下`}，最快每 ${sec} 秒）</a>`).join('')}</div></div>`;
+  }
+  if (m.sb && m.sb.length) {
+    out += `<div class="sec"><h3>誰會召喚牠</h3><div class="pillrow">${m.sb.map(([id,name]) => `<a class="pill link" href="?id=${id}">${esc(name)}</a>`).join('')}</div></div>`;
+  }
   if (m.d) {
     out += `<div class="sec"><h3>圖鑑說明</h3><p class="desc">${esc(m.d)}</p></div>`;
   }
@@ -797,6 +808,6 @@ function showOnlyId(idStr){
   console.error(err);
 });
 </script>
-<div class="kd-foot" role="contentinfo">資料取自《楓之谷 Classic》客戶端 2.0.6 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a></div>
+<div class="kd-foot" role="contentinfo">資料取自《楓之谷 Classic》客戶端 2.0.6 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a><div class="kd-line-box"><a class="kd-line-btn" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener">加入官方 LINE 聯絡我</a><a class="kd-line-qr" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener"><img src="../assets/line-qr.png" width="120" height="120" loading="lazy" alt="官方 LINE QR code"></a><span>手機掃 QR code 也可以</span></div></div>
 </body>
 </html>

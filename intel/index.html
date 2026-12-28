@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>遊戲情報｜魔龍數據</title>
-<meta name="description" content="《楓之谷 Classic》冬季更新情報：全新組隊任務昏暗坑道、系統與職業平衡調整、幸福村聖誕活動、特級經驗值桑那，以及遊戲裡已出現的殘暴炎魔資料。">
+<meta name="description" content="《楓之谷 Classic》冬季更新情報：全新組隊任務昏暗坑道、系統與職業平衡調整、幸福村聖誕活動、特級經驗值桑那、牧羊場的迎新年，以及殘暴炎魔的招式與召喚小怪。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=49897ddc">
+<link rel="stylesheet" href="../assets/site.css?v=921ac4d2">
 <style>
 /* 遊戲情報頁：一個主題一頁，上方分頁＋左右切換，首頁有飄雪，右上角可播殘暴炎魔祭壇 BGM */
 :root{--it-night:#0E1630;--it-night2:#1A2550;--it-gold:#F2C36B;--it-gold2:#FCD49F;--it-ember:#FF9C00;--it-brown:#96462C;--it-ice:#82E6FF;--it-paper:#FBF3E4}
@@ -54,8 +54,8 @@ body.kd-body{background:var(--it-night)}
   filter:drop-shadow(0 4px 18px rgba(255,156,0,.35))}
 .it-slogan{font-size:clamp(16px,2.6vw,22px);color:#E7ECFF;margin:0 0 6px}
 .it-date{color:var(--it-ice);font-size:14px;margin:0 0 30px}
-.it-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px;max-width:820px;margin:0 auto}
-.it-btn{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;font-size:14px;font-weight:700}
+.it-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:820px;margin:0 auto}
+.it-btn{width:122px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;font-size:14px;font-weight:700}
 .it-btn i{display:block;width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--it-gold);
   box-shadow:0 0 0 4px rgba(242,195,107,.18),0 8px 22px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
 .it-btn:hover i{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 4px rgba(255,156,0,.35),0 0 26px rgba(255,156,0,.55)}
@@ -94,7 +94,21 @@ body.kd-body{background:var(--it-night)}
 .it-tbl th{background:#2B2118;color:var(--it-gold2);text-align:left;font-weight:500;padding:8px 10px;font-size:13px}
 .it-tbl td{padding:8px 10px;border-top:1px solid #EFE3CC;font-variant-numeric:tabular-nums}
 .it-tbl tr:nth-child(even) td{background:#FFFBF2}
-.it-tbl a{color:var(--it-brown)}
+.it-tbl a,.it-note a,.it-card a{color:var(--it-brown)}
+.it-card+.zk-grid{margin-top:18px}
+.zk-sum td:last-child,.zk-sum th,.zk-arms th{white-space:nowrap}
+.zk-moves th,.zk-moves td:nth-child(2),.zk-moves td:last-child{white-space:nowrap}
+.zk-moves td:nth-child(3){min-width:200px}
+.zk-sk{display:flex;gap:6px;align-items:center}
+.zk-sk img{width:160px;height:101px;object-fit:cover;border-radius:8px;flex:none}
+.zk-sk img+img{width:88px;height:69px}
+@media(max-width:720px){.zk-moves thead{display:none}
+.zk-moves tr{display:grid;grid-template-columns:132px 1fr;column-gap:10px;padding:8px;border-bottom:1px solid #EADBC0}
+.zk-moves tbody td{display:block;border:0;padding:2px 0;min-width:0!important;white-space:normal!important}
+.zk-moves td:first-child{grid-row:1/4}.zk-sk{flex-wrap:wrap}.zk-sk img{width:132px;height:83px}
+.zk-moves td:last-child:not(.no)::before{content:"圖案出現後 "}.zk-moves td.no{display:none!important}}
+.zk-arms td:last-child{min-width:190px}
+.zk-arms td:nth-child(6){white-space:nowrap}
 .it-note{font-size:13px;color:#7A6650}
 .it-warn{background:#FFF1E0;border:1px solid #F2B56B;border-radius:10px;padding:10px 14px;font-size:14px;color:#7A3B12;margin:0 0 14px}
 .it-job{margin:0 0 14px}
@@ -108,9 +122,10 @@ body.kd-body{background:var(--it-night)}
 .it-steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
 .it-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--it-ember);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .it-items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.it-items li{background:#fff;border:1px solid #E6D6B8;border-radius:10px;padding:10px 12px}
+.it-items li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E6D6B8;border-radius:10px;padding:10px 12px}
 .it-items li a,.it-items li b{font-weight:700;color:var(--it-brown);display:block}
 .it-items li span{font-size:13px;color:#7A6650}
+.it-ico{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#FBF3E2;border:1px solid #E6D6B8;border-radius:8px}
 .it-box{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:12px 16px;margin:0 0 12px}
 .it-box summary{cursor:pointer;font-weight:700;color:var(--it-brown)}
 .it-box[open] summary{margin-bottom:10px}
@@ -140,7 +155,7 @@ body.kd-body{background:var(--it-night)}
 </style>
 </head>
 <body class="kd-body">
-<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../bosses/">野王</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/">攻略</a><a href="../intel/" aria-current="page">遊戲情報</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
+<div class="kd-nav" role="navigation" aria-label="網站選單"><div class="kd-nav-in"><a class="kd-brand" href="../">魔龍數據<span>2.0.6</span></a><a href="../mobs/">怪物</a><a href="../items/">道具</a><a href="../quests/">任務</a><a href="../maps/">地圖</a><a href="../skills/">職業技能</a><a href="../calc/">能力值計算機</a><a href="../tools/">工具</a><a href="../high-value/">高價值任務</a><a href="../ring/">冒險家戒指</a><a href="../job3/">三轉任務</a><a href="../guides/">攻略</a><a href="../intel/" aria-current="page">遊戲情報</a><a class="kd-line" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener">官方 LINE</a><a class="kd-ext" href="https://maplestockdata.vercel.app/?i=maple-sidesria&amp;tf=1h&amp;type=area" target="_blank" rel="noopener">楓股數據 ↗</a><a class="kd-mail" href="mailto:maplestockdata@gmail.com">聯絡我：maplestockdata@gmail.com</a></div></div>
 <div class="it-bar"><div class="it-bar-in">
   <nav class="it-tabs" aria-label="情報分頁">
     <a class="it-tab" href="#home">首頁</a>
@@ -148,6 +163,7 @@ body.kd-body{background:var(--it-night)}
     <a class="it-tab" href="#balance">系統與職業平衡</a>
     <a class="it-tab" href="#village">幸福村</a>
     <a class="it-tab" href="#sauna">特級經驗值桑那</a>
+    <a class="it-tab" href="#sheep">牧羊場的迎新年</a>
     <a class="it-tab" href="#zakum">殘暴炎魔</a>
     <a class="it-tab" href="#soon">即將公開</a>
   </nav>
@@ -173,8 +189,9 @@ body.kd-body{background:var(--it-night)}
         <a class="it-btn" href="#balance"><i style="background-image:url(img/balance_still.png)"></i>平衡調整<small>巫師・魔導士・格鬥家</small></a>
         <a class="it-btn" href="#village"><i style="background-image:url(img/village_tree.png)"></i>幸福村<small>聖誕活動</small></a>
         <a class="it-btn" href="#sauna"><i style="background-image:url(img/sauna_hero.png)"></i>特級桑那<small>掛機經驗</small></a>
-        <a class="it-btn" href="#zakum"><i style="background-image:url(../assets/mob/8800002.png);background-size:contain;background-repeat:no-repeat;background-color:#3A140A"></i>殘暴炎魔<small>尚未開放</small></a>
-        <a class="it-btn" href="#soon"><i style="background:radial-gradient(circle,#2D3E86,#0B1128);display:grid;place-items:center;font-style:normal;font-size:34px;color:var(--it-gold)">?</i>即將公開<small>12/24 起</small></a>
+        <a class="it-btn" href="#sheep"><i style="background-image:url(img/sheep_icon.png)"></i>牧羊場的迎新年<small>1/1 ～ 1/7</small></a>
+        <a class="it-btn" href="#zakum"><i style="background-image:url(../assets/mob/8800002.png);background-size:contain;background-repeat:no-repeat;background-color:#3A140A"></i>殘暴炎魔<small>已開放</small></a>
+        <a class="it-btn" href="#soon"><i style="background:radial-gradient(circle,#2D3E86,#0B1128);display:grid;place-items:center;font-style:normal;font-size:34px;color:var(--it-gold)">?</i>即將公開<small>12/31 起</small></a>
       </div>
     </div>
   </div>
@@ -432,7 +449,80 @@ body.kd-body{background:var(--it-night)}
       </table></div>
       <div class="it-warn">時間和次數都<b>綁角色</b>。儲值前先確認登入的是要掛桑那的那隻角色！</div>
       <figure class="it-shot it-pix" style="max-width:580px"><img src="img/sauna_ticket.png" alt="特級經驗值桑那使用券" loading="lazy"><figcaption>使用券能用到 2027/02/18 00:00。活動結束後剩下的時間會作廢。</figcaption></figure>
-      <nav class="it-pager"><a href="#village">‹ 幸福村</a><a href="#zakum">殘暴炎魔 ›</a></nav>
+      <nav class="it-pager"><a href="#village">‹ 幸福村</a><a href="#sheep">牧羊場的迎新年 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 牧羊場的迎新年 -->
+<section class="it-slide" id="s-sheep" data-hash="sheep">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 70% 20%,#4E8A4A 0%,#1F4A3A 50%,#0B1F28 100%)"><div class="it-hero-in">
+      <div class="it-no">05 ・ 新年活動</div>
+      <h2>牧羊場的迎新年</h2>
+      <p>從羊村莊來的烏莉出現在弓箭手村廣場，邀請大家用羊毛球拼出 2027！</p>
+      <div class="it-chips"><span class="it-chip">2027/01/01 00:00 ～ 01/07 23:59</span><span class="it-chip">Lv.10 以上</span><span class="it-chip">全部拼完送椅子</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>怎麼玩</h3>
+      <div class="it-cols">
+        <ol class="it-steps">
+          <li>從楓之谷郵箱接「<b>牧羊場的迎新年</b>」，認識羊村莊的<b>烏莉</b>。</li>
+          <li>打<b>等級範圍怪物</b>，有機會拿到數字 <b>2、0、7</b> 三種羊毛球。</li>
+          <li>同一個數字湊滿 <b>7 個</b>，就到活動介面登錄，領那一格的獎勵。</li>
+          <li>2、0、2、7 四格都登錄完，再領<b>牧羊場的迎新年椅子</b>。</li>
+        </ol>
+        <figure class="it-shot"><img src="img/sheep_npc.png" alt="楓之谷郵箱與烏莉的對話" loading="lazy"><figcaption>從楓之谷郵箱接任務</figcaption></figure>
+      </div>
+      <p class="it-note">12/31 跨年那天，可以到弓箭手村廣場跟烏莉一起倒數。</p>
+
+      <figure class="it-shot" style="background:#3B2A22"><img src="img/sheep_ui.png" alt="牧羊場的迎新年活動介面" loading="lazy"><figcaption>活動介面：左邊登錄 2027，右邊傳遞和交換羊毛球</figcaption></figure>
+
+      <h3>羊毛球每天拿得到幾個</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>羊毛球</th><th>每天最多</th><th>拼完 2027 要幾個</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>10 個</td><td>14 個（左右兩格各 7 個）</td></tr>
+          <tr><td>0</td><td>5 個</td><td>7 個</td></tr>
+          <tr><td>7</td><td>2 個</td><td>7 個</td></tr>
+        </tbody>
+      </table></div>
+      <div class="it-warn">數字 7 最難湊。每天都拿滿的話，不交換要 <b>4 天</b>；拿多的 0 去換 7，最快 <b>第 3 天</b>就能拼完。（照每日上限算的）</div>
+
+      <h3>完成 2027 的獎勵</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>登錄哪一格</th><th>獎勵</th><th>數量</th><th>使用期限</th></tr></thead>
+        <tbody>
+          <tr><td>2（左邊）</td><td>小羊杯子蛋糕</td><td>50</td><td>永久</td></tr>
+          <tr><td>0</td><td><a href="#sauna">特級經驗值桑那使用券</a></td><td>2</td><td>2027/02/17 23:59 前</td></tr>
+          <tr><td>2（右邊）</td><td>牧羊場特效交換券</td><td>1</td><td>永久，打開後 30 天</td></tr>
+          <tr><td>7</td><td>經驗值 1.5 倍券（30 分鐘）</td><td>3</td><td>領取後 7 天</td></tr>
+          <tr><td><b>全部拼完</b></td><td><b>牧羊場的迎新年椅子</b></td><td>1</td><td>永久</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="it-shot it-pix" style="margin-top:12px;background:#fff"><img src="img/sheep_rewards.png" alt="小羊杯子蛋糕、牧羊場的迎新年椅子、牧羊場特效" loading="lazy"><figcaption>杯子蛋糕：恢復 HP 與 MP 約 1500。椅子：坐著每 10 秒恢復 HP 與 MP 各 100。特效：展開冬天牧羊場的背景。三樣都不能交換。</figcaption></figure>
+
+      <h3>多的羊毛球：交換</h3>
+      <div class="it-cols">
+        <div class="it-card"><ul>
+          <li><b>3 個「2」</b>換 1 個「0」。</li>
+          <li><b>3 個「0」</b>換 1 個「7」。</li>
+        </ul></div>
+        <figure class="it-shot"><img src="img/sheep_swap.png" alt="烏莉詢問是否把 3 個羊毛球 2 換成 1 個羊毛球 0" loading="lazy"></figure>
+      </div>
+
+      <h3>多的羊毛球：傳遞羊毛</h3>
+      <p>在活動介面按【提交】交出羊毛球，下面的獎勵<b>隨機拿一種</b>。提交沒有每日次數限制。</p>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>交哪一種</th><th>隨機拿一種</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>棒冰棒 ×10、紅豆刨冰 ×10、餅乾 ×1、經驗值 1.5 倍券（30 分鐘，7 天內用）×1</td></tr>
+          <tr><td>0</td><td>烤鰻魚 ×10、礦泉水 ×10、餅乾 ×1、特級經驗值桑那使用券 ×1</td></tr>
+          <tr><td>2</td><td>白色濃縮藥水 ×10、濃縮活力藥水 ×10、餅乾 ×1、特級經驗值桑那使用券 ×1</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="it-shot it-pix" style="margin-top:12px;max-width:600px"><img src="img/sheep_items.png" alt="特級經驗值桑那使用券與餅乾" loading="lazy"><figcaption>餅乾：30 分鐘內物攻、魔攻各 +20，不能交換。桑那使用券：只能給同世界自己的角色，用到 2027/02/17 23:59。</figcaption></figure>
+      <nav class="it-pager"><a href="#sauna">‹ 特級經驗值桑那</a><a href="#zakum">殘暴炎魔 ›</a></nav>
     </div>
   </div>
 </section>
@@ -441,21 +531,16 @@ body.kd-body{background:var(--it-night)}
 <section class="it-slide" id="s-zakum" data-hash="zakum">
   <div class="it-page">
     <header class="it-hero" style="background:radial-gradient(ellipse at 70% 30%,#7A2A0E 0%,#2A0D06 55%,#0B0504 100%)"><div class="it-hero-in">
-      <div class="it-no">05 ・ 首領情報</div>
+      <div class="it-no">06 ・ 首領情報</div>
       <h2>殘暴炎魔</h2>
-      <p>右上角的音符按鈕可以播放殘暴炎魔的背景音樂。首領的資料已經在遊戲裡了，但地圖和前置任務還沒放進來，現在還打不到。</p>
-      <div class="it-chips"><span class="it-chip">Lv.140</span><span class="it-chip">3 個階段＋8 隻手臂</span><span class="it-chip">尚未開放</span></div>
+      <p>右上角的音符按鈕可以播放殘暴炎魔的背景音樂。盤據在熔岩深處的首領，已經開放挑戰。</p>
+      <div class="it-chips"><span class="it-chip">Lv.140</span><span class="it-chip">3 個階段＋8 隻手臂</span><span class="it-chip">遠征隊 5～30 人</span></div>
     </div></header>
     <div class="it-body">
-      <div class="it-warn">以下是遊戲裡已經有的資料，正式開放時數值可能會調整。</div>
-      <div class="zk-grid"><figure class="zk-pic"><img src="../assets/mob/8800002.png" alt="殘暴炎魔" loading="lazy"></figure><div><table class="it-tbl"><thead><tr><th>本體</th><th>HP</th><th>物防</th><th>魔防</th><th>經驗</th></tr></thead><tbody><tr><td><a href="../mobs/?id=8800000">第一階段</a></td><td>66,000,000</td><td>1000</td><td>1100</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800001">第二階段</a></td><td>88,000,000</td><td>1100</td><td>1300</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800002">第三階段</a></td><td>110,000,000</td><td>1200</td><td>1500</td><td>7,000,000</td></tr></tbody></table><p class="it-note">三個階段都是 Lv.140。經驗只寫在第三階段。</p><p><b>本體招式：</b>一招會把玩家 HP、MP 打到剩 1；會封印、落石暈眩；會開物理無效、魔法無效、回血，還會召喚。</p></div></div><h3>手臂的位置</h3><p class="it-note">滑鼠移到數字上（手機點一下），下面表格會標出是哪一隻。</p><div class="zk-map"><img src="img/zakum_arms.webp" alt="殘暴炎魔祭壇與 8 隻手臂的位置" loading="lazy"><button type="button" class="zk-pin" data-arm="1" style="left:20.11%;top:70.06%" aria-label="手臂 1：全畫面魔法攻擊；另一招會燒掉 MP（300）">1</button><button type="button" class="zk-pin" data-arm="2" style="left:20.17%;top:51.17%" aria-label="手臂 2：全畫面魔法攻擊；另一招會燒掉 MP（500）">2</button><button type="button" class="zk-pin" data-arm="3" style="left:21.16%;top:30.36%" aria-label="手臂 3：火屬性範圍攻擊、放毒霧">3</button><button type="button" class="zk-pin" data-arm="4" style="left:28.78%;top:15.71%" aria-label="手臂 4：從天上掉下來的冰柱、雷屬性攻擊">4</button><button type="button" class="zk-pin" data-arm="5" style="left:70.85%;top:63.59%" aria-label="手臂 5：對玩家施放封印、黑暗、詛咒、虛弱">5</button><button type="button" class="zk-pin" data-arm="6" style="left:70.85%;top:44.48%" aria-label="手臂 6：提升全體物攻／魔攻／物防／魔防，還會幫自己回血">6</button><button type="button" class="zk-pin" data-arm="7" style="left:68.63%;top:27.60%" aria-label="手臂 7：大範圍石柱攻擊">7</button><button type="button" class="zk-pin" data-arm="8" style="left:61.81%;top:15.71%" aria-label="手臂 8：撞擊地面，全畫面攻擊">8</button></div><details class="it-box" open><summary>8 隻手臂</summary><div class="it-tblwrap"><table class="it-tbl"><thead><tr><th>手臂</th><th>HP</th><th>物防</th><th>魔防</th><th>屬性</th><th>招式</th></tr></thead><tbody><tr data-arm="1"><td><span class="zk-arm"><i class="zk-no">1</i><img src="../assets/mob/8800003.png" alt="" loading="lazy"><a href="../mobs/?id=8800003">手臂 1</a></span></td><td>33,000,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（300）</td></tr><tr data-arm="2"><td><span class="zk-arm"><i class="zk-no">2</i><img src="../assets/mob/8800004.png" alt="" loading="lazy"><a href="../mobs/?id=8800004">手臂 2</a></span></td><td>33,000,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（500）</td></tr><tr data-arm="3"><td><span class="zk-arm"><i class="zk-no">3</i><img src="../assets/mob/8800005.png" alt="" loading="lazy"><a href="../mobs/?id=8800005">手臂 3</a></span></td><td>22,000,000</td><td>800</td><td>950</td><td>火抗、冰弱、毒免</td><td>火屬性範圍攻擊、放毒霧</td></tr><tr data-arm="4"><td><span class="zk-arm"><i class="zk-no">4</i><img src="../assets/mob/8800006.png" alt="" loading="lazy"><a href="../mobs/?id=8800006">手臂 4</a></span></td><td>22,000,000</td><td>800</td><td>950</td><td>冰抗、雷抗、火弱</td><td>從天上掉下來的冰柱、雷屬性攻擊</td></tr><tr data-arm="5"><td><span class="zk-arm"><i class="zk-no">5</i><img src="../assets/mob/8800007.png" alt="" loading="lazy"><a href="../mobs/?id=8800007">手臂 5</a></span></td><td>27,500,000</td><td>1050</td><td>1050</td><td>—</td><td>對玩家施放封印、黑暗、詛咒、虛弱</td></tr><tr data-arm="6"><td><span class="zk-arm"><i class="zk-no">6</i><img src="../assets/mob/8800008.png" alt="" loading="lazy"><a href="../mobs/?id=8800008">手臂 6</a></span></td><td>30,000,000</td><td>1050</td><td>1050</td><td>—</td><td>提升全體物攻／魔攻／物防／魔防，還會幫自己回血</td></tr><tr data-arm="7"><td><span class="zk-arm"><i class="zk-no">7</i><img src="../assets/mob/8800009.png" alt="" loading="lazy"><a href="../mobs/?id=8800009">手臂 7</a></span></td><td>25,300,000</td><td>1050</td><td>750</td><td>—</td><td>大範圍石柱攻擊</td></tr><tr data-arm="8"><td><span class="zk-arm"><i class="zk-no">8</i><img src="../assets/mob/8800010.png" alt="" loading="lazy"><a href="../mobs/?id=8800010">手臂 8</a></span></td><td>25,300,000</td><td>1050</td><td>750</td><td>—</td><td>撞擊地面，全畫面攻擊</td></tr></tbody></table></div></details><h3>祭品材料（遊戲裡已經有）</h3><ul class="it-items"><li><a href="../items/?id=4001017">火焰之眼</a><span>把被封印的殘暴炎魔樹的種子人工製作。用於殘暴炎魔祭壇祭品的材料。</span></li><li><a href="../items/?id=4001018">火石的母礦</a><span>擁有火焰的礦石母礦。為殘暴炎魔祭壇所使用的祭品材料。</span></li><li><a href="../items/?id=4031061">火石母礦碎片</a><span>有火焰礦石母礦的碎片。</span></li><li><a href="../items/?id=4031062">火山的心臟</a><span>含有提煉祭品所需的火山熾熱氣息。</span></li></ul>
-      <h3>還缺什麼</h3>
-      <div class="it-card"><ul>
-        <li>NPC <b>阿杜比斯</b>和祭壇的對話已經在遊戲裡了。</li>
-        <li>長老的前置任務還沒有。</li>
-        <li>炎魔的入口和祭壇地圖還沒有。</li>
-      </ul></div>
-      <nav class="it-pager"><a href="#sauna">‹ 特級經驗值桑那</a><a href="#soon">即將公開 ›</a></nav>
+      <div class="it-card"><h4>怎麼挑戰</h4><ul><li>Lv.50 以上，先做完<a href="../zakum-quest/">前置任務</a>。</li><li>要用<b>遠征隊</b>進場：最少 5 人，最多 30 人（5 隊）。手機版不能參加。</li><li>每週可以通關 1 次，還沒打贏可以一直挑戰。</li><li>被炎魔盯上的人，受到的傷害變高，打炎魔的傷害也變高。</li></ul></div>
+      <div class="zk-grid"><figure class="zk-pic"><img src="../assets/mob/8800002.png" alt="殘暴炎魔" loading="lazy"></figure><div><table class="it-tbl"><thead><tr><th>本體</th><th>HP</th><th>物防</th><th>魔防</th><th>經驗（待驗證）</th></tr></thead><tbody><tr><td><a href="../mobs/?id=8800000">第一階段</a></td><td>66,000,000</td><td>1000</td><td>1100</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800001">第二階段</a></td><td>88,000,000</td><td>1100</td><td>1300</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800002">第三階段</a></td><td>110,000,000</td><td>1200</td><td>1500</td><td>7,000,000</td></tr></tbody></table><p class="it-note">三個階段都是 Lv.140。<b>手臂打倒不給經驗，本體全部打完才一次給，總數還在確認。</b>表上的經驗是遊戲資料裡的數字：8 隻手臂共 8,780,800，加上本體共 15,780,800，待驗證。</p></div></div><h3>本體招式</h3><p>炎魔放招前，身上會先出現圖案。看圖案就知道牠要放哪一招。</p><div class="it-tblwrap"><table class="it-tbl zk-moves"><thead><tr><th>圖案</th><th>招式</th><th>效果</th><th>多久後打到</th></tr></thead><tbody><tr><td><span class="zk-sk"><img src="img/zk_hpmp.webp" alt="" loading="lazy"></span></td><td><b>血魔歸一</b></td><td>全畫面。HP 和 MP 直接被打到剩 1，要馬上喝水。</td><td>約 1.3 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_thunder.webp" alt="" loading="lazy"></span></td><td><b>落雷</b></td><td>全畫面雷電，還會封印：不能用技能 30 秒。</td><td>約 1.1 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_pillar.webp" alt="" loading="lazy"></span></td><td><b>石柱</b></td><td>地上先冒出小石柱，接著火柱掉在那裡。被打中會暈眩 5 秒，看到小石柱就快走開。</td><td>約 2.6 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_null.webp" alt="" loading="lazy"><img src="img/zk_pnull.webp" alt="" loading="lazy"></span></td><td><b>物理歸一</b></td><td>物理攻擊打不動牠（30 秒，最快每 45 秒）。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_null.webp" alt="" loading="lazy"><img src="img/zk_mnull.webp" alt="" loading="lazy"></span></td><td><b>魔法歸一</b></td><td>魔法攻擊打不動牠（30 秒，最快每 45 秒）。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_heal.webp" alt="" loading="lazy"></span></td><td><b>補血</b></td><td>炎魔和附近的小怪回血 30,000。第一、二階段最快每 25 秒，第三階段最快每 30 秒。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_summon.webp" alt="" loading="lazy"></span></td><td><b>召喚小怪</b></td><td>一次叫 5 隻小怪，看下面的表。</td><td class="no">—</td></tr></tbody></table></div><p class="it-note">三個階段的招式都一樣。物理歸一和魔法歸一放招時圖案相同，要看之後掛在牠身上的小圖：斧頭和長槍是物理，鎖鏈是魔法。</p><h3>召喚的小怪</h3><p>本體剩的血越少，叫出來的小怪越強。<b>一次叫 5 隻</b>。</p><div class="it-tblwrap"><table class="it-tbl zk-sum"><thead><tr><th>小怪</th><th>等級</th><th>HP</th><th>經驗</th><th>什麼時候叫</th></tr></thead><tbody><tr><td><span class="zk-arm"><img src="../assets/mob/6130104.png" alt="" loading="lazy"><a href="../mobs/?id=6130104">魔精靈</a></span></td><td>35</td><td>14,800</td><td>400</td><td>第一階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6230101.png" alt="" loading="lazy"><a href="../mobs/?id=6230101">熔岩像</a></span></td><td>63</td><td>20,000</td><td>190</td><td>第一階段：剩 75% 以下<br>第二階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6300003.png" alt="" loading="lazy"><a href="../mobs/?id=6300003">寶石熔岩像</a></span></td><td>67</td><td>40,000</td><td>210</td><td>第一階段：剩 55% 以下<br>第二階段：剩 75% 以下<br>第三階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6400003.png" alt="" loading="lazy"><a href="../mobs/?id=6400003">聖者熔岩像</a></span></td><td>69</td><td>60,000</td><td>240</td><td>第一階段：剩 35% 以下<br>第二階段：剩 55% 以下<br>第三階段：剩 75% 以下</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6400004.png" alt="" loading="lazy"><a href="../mobs/?id=6400004">寶石帕茲</a></span></td><td>70</td><td>80,000</td><td>250</td><td>第二階段：剩 35% 以下<br>第三階段：剩 55% 以下</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6300004.png" alt="" loading="lazy"><a href="../mobs/?id=6300004">帕茲</a>×2</span></td><td>66</td><td>38,000</td><td>200</td><td>寶石帕茲被打倒後出現</td></tr></tbody></table></div><h3>手臂的位置</h3><p class="it-note">滑鼠移到數字上（手機點一下），下面表格會標出是哪一隻。</p><div class="zk-map"><img src="img/zakum_arms.webp" alt="殘暴炎魔祭壇與 8 隻手臂的位置" loading="lazy"><button type="button" class="zk-pin" data-arm="1" style="left:20.11%;top:70.06%" aria-label="手臂 1：全畫面魔法攻擊；另一招會燒掉 MP（300）">1</button><button type="button" class="zk-pin" data-arm="2" style="left:20.17%;top:51.17%" aria-label="手臂 2：全畫面魔法攻擊；另一招會燒掉 MP（500）">2</button><button type="button" class="zk-pin" data-arm="3" style="left:21.16%;top:30.36%" aria-label="手臂 3：火屬性範圍攻擊、放毒霧">3</button><button type="button" class="zk-pin" data-arm="4" style="left:28.78%;top:15.71%" aria-label="手臂 4：從天上掉下來的冰柱、雷屬性攻擊">4</button><button type="button" class="zk-pin" data-arm="5" style="left:70.85%;top:63.59%" aria-label="手臂 5：對玩家施放封印、黑暗、詛咒、虛弱">5</button><button type="button" class="zk-pin" data-arm="6" style="left:70.85%;top:44.48%" aria-label="手臂 6：提升全體物攻／魔攻／物防／魔防，還會幫自己回血">6</button><button type="button" class="zk-pin" data-arm="7" style="left:68.63%;top:27.60%" aria-label="手臂 7：大範圍石柱攻擊">7</button><button type="button" class="zk-pin" data-arm="8" style="left:61.81%;top:15.71%" aria-label="手臂 8：撞擊地面，全畫面攻擊">8</button></div><details class="it-box" open><summary>8 隻手臂</summary><div class="it-tblwrap"><table class="it-tbl zk-arms"><thead><tr><th>手臂</th><th>HP</th><th>經驗（待驗證）</th><th>物防</th><th>魔防</th><th>屬性</th><th>招式</th></tr></thead><tbody><tr data-arm="1"><td><span class="zk-arm"><i class="zk-no">1</i><img src="../assets/mob/8800003.png" alt="" loading="lazy"><a href="../mobs/?id=8800003">手臂 1</a></span></td><td>33,000,000</td><td>1,344,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（300）</td></tr><tr data-arm="2"><td><span class="zk-arm"><i class="zk-no">2</i><img src="../assets/mob/8800004.png" alt="" loading="lazy"><a href="../mobs/?id=8800004">手臂 2</a></span></td><td>33,000,000</td><td>1,344,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（500）</td></tr><tr data-arm="3"><td><span class="zk-arm"><i class="zk-no">3</i><img src="../assets/mob/8800005.png" alt="" loading="lazy"><a href="../mobs/?id=8800005">手臂 3</a></span></td><td>22,000,000</td><td>896,000</td><td>800</td><td>950</td><td>火抗、冰弱、毒免</td><td>火屬性範圍攻擊、放毒霧</td></tr><tr data-arm="4"><td><span class="zk-arm"><i class="zk-no">4</i><img src="../assets/mob/8800006.png" alt="" loading="lazy"><a href="../mobs/?id=8800006">手臂 4</a></span></td><td>22,000,000</td><td>896,000</td><td>800</td><td>950</td><td>冰抗、雷抗、火弱</td><td>從天上掉下來的冰柱、雷屬性攻擊</td></tr><tr data-arm="5"><td><span class="zk-arm"><i class="zk-no">5</i><img src="../assets/mob/8800007.png" alt="" loading="lazy"><a href="../mobs/?id=8800007">手臂 5</a></span></td><td>27,500,000</td><td>1,120,000</td><td>1050</td><td>1050</td><td>—</td><td>對玩家施放封印、黑暗、詛咒、虛弱</td></tr><tr data-arm="6"><td><span class="zk-arm"><i class="zk-no">6</i><img src="../assets/mob/8800008.png" alt="" loading="lazy"><a href="../mobs/?id=8800008">手臂 6</a></span></td><td>30,000,000</td><td>1,120,000</td><td>1050</td><td>1050</td><td>—</td><td>提升全體物攻／魔攻／物防／魔防，還會幫自己回血</td></tr><tr data-arm="7"><td><span class="zk-arm"><i class="zk-no">7</i><img src="../assets/mob/8800009.png" alt="" loading="lazy"><a href="../mobs/?id=8800009">手臂 7</a></span></td><td>25,300,000</td><td>1,030,400</td><td>1050</td><td>750</td><td>—</td><td>大範圍石柱攻擊</td></tr><tr data-arm="8"><td><span class="zk-arm"><i class="zk-no">8</i><img src="../assets/mob/8800010.png" alt="" loading="lazy"><a href="../mobs/?id=8800010">手臂 8</a></span></td><td>25,300,000</td><td>1,030,400</td><td>1050</td><td>750</td><td>—</td><td>撞擊地面，全畫面攻擊</td></tr></tbody></table></div></details><h3>祭品材料</h3><ul class="it-items"><li><i class="it-ico"><img src="img/item_4001017.png" alt="" loading="lazy"></i><div><a href="../items/?id=4001017">火焰之眼</a><span>把被封印的殘暴炎魔樹的種子人工製作。用於殘暴炎魔祭壇祭品的材料。</span></div></li><li><i class="it-ico"><img src="img/item_4001018.png" alt="" loading="lazy"></i><div><a href="../items/?id=4001018">火石的母礦</a><span>擁有火焰的礦石母礦。為殘暴炎魔祭壇所使用的祭品材料。</span></div></li><li><i class="it-ico"><img src="img/item_4031061.png" alt="" loading="lazy"></i><div><a href="../items/?id=4031061">火石母礦碎片</a><span>有火焰礦石母礦的碎片。</span></div></li><li><i class="it-ico"><img src="img/item_4031062.png" alt="" loading="lazy"></i><div><a href="../items/?id=4031062">火山的心臟</a><span>含有提煉祭品所需的火山熾熱氣息。</span></div></li></ul>
+      <p class="it-note">HP、經驗、招式和召喚的小怪，都跟 2006 年左右的舊版一樣。3.0.0 之後如果有調整，以遊戲裡為準。</p>
+      <nav class="it-pager"><a href="#sheep">‹ 牧羊場的迎新年</a><a href="#soon">即將公開 ›</a></nav>
     </div>
   </div>
 </section>
@@ -464,13 +549,12 @@ body.kd-body{background:var(--it-night)}
 <section class="it-slide" id="s-soon" data-hash="soon">
   <div class="it-page">
     <header class="it-hero" style="background:radial-gradient(ellipse at 50% 0%,#2D3E86 0%,#16204A 50%,#0B1128 100%)"><div class="it-hero-in">
-      <div class="it-no">06 ・ 預告</div>
+      <div class="it-no">07 ・ 預告</div>
       <h2>即將公開</h2>
       <p>這些內容官方還沒放出細節，公開後這裡會補上。</p>
     </div></header>
     <div class="it-body">
       <ul class="it-soon">
-        <li><time>12/24</time><b>牧羊場的迎新年</b></li>
         <li><time>12/31</time><b>冒險家戒指 覺醒</b></li>
         <li><time>12/31</time><b>侵蝕地帶調查</b></li>
         <li><time>12/31</time><b>神秘活動</b></li>
@@ -482,7 +566,7 @@ body.kd-body{background:var(--it-night)}
 </section>
 
 </main>
-<div class="kd-foot" role="contentinfo">《楓之谷 Classic》冬季更新情報 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a></div>
+<div class="kd-foot" role="contentinfo">《楓之谷 Classic》冬季更新情報 ・ 遊戲素材著作權屬於原廠 ・ 非官方粉絲整理 ・ 聯絡：<a href="mailto:maplestockdata@gmail.com">maplestockdata@gmail.com</a><div class="kd-line-box"><a class="kd-line-btn" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener">加入官方 LINE 聯絡我</a><a class="kd-line-qr" href="https://lin.ee/NKYJ2WL" target="_blank" rel="noopener"><img src="../assets/line-qr.png" width="120" height="120" loading="lazy" alt="官方 LINE QR code"></a><span>手機掃 QR code 也可以</span></div></div>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.it-slide'));

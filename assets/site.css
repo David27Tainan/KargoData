@@ -40,7 +40,7 @@
   border-bottom:1px solid rgba(255,255,255,.06);
 }
 .kd-nav-in{
-  max-width:1100px; margin:0 auto; padding:0 16px;
+  max-width:1440px; margin:0 auto; padding:0 16px;
   display:flex; align-items:center; gap:2px;
   overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
@@ -88,6 +88,7 @@
 .kd-card h2{margin:0; font-size:17px; font-weight:700}
 .kd-card .kd-num{font-family:var(--kd-mono); font-size:26px; font-weight:500; color:var(--kd-accent-ink); font-variant-numeric:tabular-nums; line-height:1.1}
 .kd-card .kd-num small{font-family:var(--kd-sans); font-size:12px; color:var(--kd-muted); margin-left:4px; font-weight:400}
+.kd-tool-tag{align-self:flex-start; padding:1px 9px; border-radius:999px; background:var(--kd-accent-soft); color:var(--kd-accent-ink); font-size:12px}
 .kd-card p{margin:0; color:var(--kd-muted); font-size:13px}
 
 .kd-bar{
@@ -264,6 +265,14 @@
 .kd-boss-vals b{font-weight:700; color:var(--kd-accent-ink)}
 
 /* 選單右側：外部網站與聯絡信箱 */
-.kd-nav a.kd-ext{margin-left:auto; color:var(--kd-nav-ink)}
+.kd-nav a.kd-ext{color:var(--kd-nav-ink)}
 .kd-nav a.kd-mail{font-size:12.5px}
 .kd-foot a{color:inherit}
+
+/* 官方 LINE：選單連結、頁尾按鈕＋QR code */
+.kd-nav a.kd-line{margin-left:auto; color:#4CD97B; font-weight:700}
+.kd-line-box{display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:16px}
+.kd-foot a.kd-line-btn{display:inline-block; padding:9px 18px; border-radius:8px; background:#067A38; color:#fff; font-size:14px; font-weight:700; text-decoration:none}
+.kd-foot a.kd-line-btn:hover{background:#05662F}
+.kd-line-qr{display:block; padding:8px; background:#fff; border-radius:10px; line-height:0}
+.kd-line-qr img{display:block; width:120px; height:120px}
