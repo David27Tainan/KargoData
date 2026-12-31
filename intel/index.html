@@ -94,7 +94,7 @@ body.kd-body{background:var(--it-night)}
 .it-tbl th{background:#2B2118;color:var(--it-gold2);text-align:left;font-weight:500;padding:8px 10px;font-size:13px}
 .it-tbl td{padding:8px 10px;border-top:1px solid #EFE3CC;font-variant-numeric:tabular-nums}
 .it-tbl tr:nth-child(even) td{background:#FFFBF2}
-.it-tbl a,.it-note a,.it-card a{color:var(--it-brown)}
+.it-tbl a,.it-note a,.it-card a,.it-body li a{color:var(--it-brown)}
 .it-card+.zk-grid{margin-top:18px}
 .zk-sum td:last-child,.zk-sum th,.zk-arms th{white-space:nowrap}
 .zk-moves th,.zk-moves td:nth-child(2),.zk-moves td:last-child{white-space:nowrap}
@@ -125,6 +125,8 @@ body.kd-body{background:var(--it-night)}
 .it-items li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E6D6B8;border-radius:10px;padding:10px 12px}
 .it-items li a,.it-items li b{font-weight:700;color:var(--it-brown);display:block}
 .it-items li span{font-size:13px;color:#7A6650}
+.it-road{margin:20px 0 10px;font-size:18px;color:#2B2118}
+.it-road small{margin-left:10px;background:#2B2118;color:var(--it-gold2);border-radius:6px;padding:3px 10px;font-size:13px;font-weight:500}
 .it-ico{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#FBF3E2;border:1px solid #E6D6B8;border-radius:8px}
 .it-box{background:#fff;border:1px solid #E6D6B8;border-radius:12px;padding:12px 16px;margin:0 0 12px}
 .it-box summary{cursor:pointer;font-weight:700;color:var(--it-brown)}
@@ -165,6 +167,9 @@ body.kd-body{background:var(--it-night)}
     <a class="it-tab" href="#sauna">特級經驗值桑那</a>
     <a class="it-tab" href="#sheep">牧羊場的迎新年</a>
     <a class="it-tab" href="#zakum">殘暴炎魔</a>
+    <a class="it-tab" href="#awaken">冒險家戒指 覺醒</a>
+    <a class="it-tab" href="#erosion">侵蝕地帶調查</a>
+    <a class="it-tab" href="#pass">無盡之旅通行證</a>
     <a class="it-tab" href="#soon">即將公開</a>
   </nav>
   <button class="it-bgm" type="button" aria-pressed="false" aria-label="背景音樂" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></g><path class="slash" d="M3 3l18 18" stroke-width="2.4"/></svg></button>
@@ -191,7 +196,10 @@ body.kd-body{background:var(--it-night)}
         <a class="it-btn" href="#sauna"><i style="background-image:url(img/sauna_hero.png)"></i>特級桑那<small>掛機經驗</small></a>
         <a class="it-btn" href="#sheep"><i style="background-image:url(img/sheep_icon.png)"></i>牧羊場的迎新年<small>1/1 ～ 1/7</small></a>
         <a class="it-btn" href="#zakum"><i style="background-image:url(../assets/mob/8800002.png);background-size:contain;background-repeat:no-repeat;background-color:#3A140A"></i>殘暴炎魔<small>已開放</small></a>
-        <a class="it-btn" href="#soon"><i style="background:radial-gradient(circle,#2D3E86,#0B1128);display:grid;place-items:center;font-style:normal;font-size:34px;color:var(--it-gold)">?</i>即將公開<small>12/31 起</small></a>
+        <a class="it-btn" href="#awaken"><i style="background-image:url(img/awaken_icon.png)"></i>戒指覺醒<small>1/7 起</small></a>
+        <a class="it-btn" href="#erosion"><i style="background-image:url(img/erosion_fight.png)"></i>侵蝕地帶<small>1/7 ～ 1/27</small></a>
+        <a class="it-btn" href="#pass"><i style="background-image:url(img/pass_icon.png)"></i>無盡之旅<small>1/7 ～ 2/17</small></a>
+        <a class="it-btn" href="#soon"><i style="background:radial-gradient(circle,#2D3E86,#0B1128);display:grid;place-items:center;font-style:normal;font-size:34px;color:var(--it-gold)">?</i>即將公開<small>1/21 起</small></a>
       </div>
     </div>
   </div>
@@ -540,7 +548,206 @@ body.kd-body{background:var(--it-night)}
       <div class="it-card"><h4>怎麼挑戰</h4><ul><li>Lv.50 以上，先做完<a href="../zakum-quest/">前置任務</a>。</li><li>要用<b>遠征隊</b>進場：最少 5 人，最多 30 人（5 隊）。手機版不能參加。</li><li>每週可以通關 1 次，還沒打贏可以一直挑戰。</li><li>被炎魔盯上的人，受到的傷害變高，打炎魔的傷害也變高。</li></ul></div>
       <div class="zk-grid"><figure class="zk-pic"><img src="../assets/mob/8800002.png" alt="殘暴炎魔" loading="lazy"></figure><div><table class="it-tbl"><thead><tr><th>本體</th><th>HP</th><th>物防</th><th>魔防</th><th>經驗（待驗證）</th></tr></thead><tbody><tr><td><a href="../mobs/?id=8800000">第一階段</a></td><td>66,000,000</td><td>1000</td><td>1100</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800001">第二階段</a></td><td>88,000,000</td><td>1100</td><td>1300</td><td>—</td></tr><tr><td><a href="../mobs/?id=8800002">第三階段</a></td><td>110,000,000</td><td>1200</td><td>1500</td><td>7,000,000</td></tr></tbody></table><p class="it-note">三個階段都是 Lv.140。<b>手臂打倒不給經驗，本體全部打完才一次給，總數還在確認。</b>表上的經驗是遊戲資料裡的數字：8 隻手臂共 8,780,800，加上本體共 15,780,800，待驗證。</p></div></div><h3>本體招式</h3><p>炎魔放招前，身上會先出現圖案。看圖案就知道牠要放哪一招。</p><div class="it-tblwrap"><table class="it-tbl zk-moves"><thead><tr><th>圖案</th><th>招式</th><th>效果</th><th>多久後打到</th></tr></thead><tbody><tr><td><span class="zk-sk"><img src="img/zk_hpmp.webp" alt="" loading="lazy"></span></td><td><b>血魔歸一</b></td><td>全畫面。HP 和 MP 直接被打到剩 1，要馬上喝水。</td><td>約 1.3 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_thunder.webp" alt="" loading="lazy"></span></td><td><b>落雷</b></td><td>全畫面雷電，還會封印：不能用技能 30 秒。</td><td>約 1.1 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_pillar.webp" alt="" loading="lazy"></span></td><td><b>石柱</b></td><td>地上先冒出小石柱，接著火柱掉在那裡。被打中會暈眩 5 秒，看到小石柱就快走開。</td><td>約 2.6 秒後</td></tr><tr><td><span class="zk-sk"><img src="img/zk_null.webp" alt="" loading="lazy"><img src="img/zk_pnull.webp" alt="" loading="lazy"></span></td><td><b>物理歸一</b></td><td>物理攻擊打不動牠（30 秒，最快每 45 秒）。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_null.webp" alt="" loading="lazy"><img src="img/zk_mnull.webp" alt="" loading="lazy"></span></td><td><b>魔法歸一</b></td><td>魔法攻擊打不動牠（30 秒，最快每 45 秒）。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_heal.webp" alt="" loading="lazy"></span></td><td><b>補血</b></td><td>炎魔和附近的小怪回血 30,000。第一、二階段最快每 25 秒，第三階段最快每 30 秒。</td><td class="no">—</td></tr><tr><td><span class="zk-sk"><img src="img/zk_summon.webp" alt="" loading="lazy"></span></td><td><b>召喚小怪</b></td><td>一次叫 5 隻小怪，看下面的表。</td><td class="no">—</td></tr></tbody></table></div><p class="it-note">三個階段的招式都一樣。物理歸一和魔法歸一放招時圖案相同，要看之後掛在牠身上的小圖：斧頭和長槍是物理，鎖鏈是魔法。</p><h3>召喚的小怪</h3><p>本體剩的血越少，叫出來的小怪越強。<b>一次叫 5 隻</b>。</p><div class="it-tblwrap"><table class="it-tbl zk-sum"><thead><tr><th>小怪</th><th>等級</th><th>HP</th><th>經驗</th><th>什麼時候叫</th></tr></thead><tbody><tr><td><span class="zk-arm"><img src="../assets/mob/6130104.png" alt="" loading="lazy"><a href="../mobs/?id=6130104">魔精靈</a></span></td><td>35</td><td>14,800</td><td>400</td><td>第一階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6230101.png" alt="" loading="lazy"><a href="../mobs/?id=6230101">熔岩像</a></span></td><td>63</td><td>20,000</td><td>190</td><td>第一階段：剩 75% 以下<br>第二階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6300003.png" alt="" loading="lazy"><a href="../mobs/?id=6300003">寶石熔岩像</a></span></td><td>67</td><td>40,000</td><td>210</td><td>第一階段：剩 55% 以下<br>第二階段：剩 75% 以下<br>第三階段：開打後</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6400003.png" alt="" loading="lazy"><a href="../mobs/?id=6400003">聖者熔岩像</a></span></td><td>69</td><td>60,000</td><td>240</td><td>第一階段：剩 35% 以下<br>第二階段：剩 55% 以下<br>第三階段：剩 75% 以下</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6400004.png" alt="" loading="lazy"><a href="../mobs/?id=6400004">寶石帕茲</a></span></td><td>70</td><td>80,000</td><td>250</td><td>第二階段：剩 35% 以下<br>第三階段：剩 55% 以下</td></tr><tr><td><span class="zk-arm"><img src="../assets/mob/6300004.png" alt="" loading="lazy"><a href="../mobs/?id=6300004">帕茲</a>×2</span></td><td>66</td><td>38,000</td><td>200</td><td>寶石帕茲被打倒後出現</td></tr></tbody></table></div><h3>手臂的位置</h3><p class="it-note">滑鼠移到數字上（手機點一下），下面表格會標出是哪一隻。</p><div class="zk-map"><img src="img/zakum_arms.webp" alt="殘暴炎魔祭壇與 8 隻手臂的位置" loading="lazy"><button type="button" class="zk-pin" data-arm="1" style="left:20.11%;top:70.06%" aria-label="手臂 1：全畫面魔法攻擊；另一招會燒掉 MP（300）">1</button><button type="button" class="zk-pin" data-arm="2" style="left:20.17%;top:51.17%" aria-label="手臂 2：全畫面魔法攻擊；另一招會燒掉 MP（500）">2</button><button type="button" class="zk-pin" data-arm="3" style="left:21.16%;top:30.36%" aria-label="手臂 3：火屬性範圍攻擊、放毒霧">3</button><button type="button" class="zk-pin" data-arm="4" style="left:28.78%;top:15.71%" aria-label="手臂 4：從天上掉下來的冰柱、雷屬性攻擊">4</button><button type="button" class="zk-pin" data-arm="5" style="left:70.85%;top:63.59%" aria-label="手臂 5：對玩家施放封印、黑暗、詛咒、虛弱">5</button><button type="button" class="zk-pin" data-arm="6" style="left:70.85%;top:44.48%" aria-label="手臂 6：提升全體物攻／魔攻／物防／魔防，還會幫自己回血">6</button><button type="button" class="zk-pin" data-arm="7" style="left:68.63%;top:27.60%" aria-label="手臂 7：大範圍石柱攻擊">7</button><button type="button" class="zk-pin" data-arm="8" style="left:61.81%;top:15.71%" aria-label="手臂 8：撞擊地面，全畫面攻擊">8</button></div><details class="it-box" open><summary>8 隻手臂</summary><div class="it-tblwrap"><table class="it-tbl zk-arms"><thead><tr><th>手臂</th><th>HP</th><th>經驗（待驗證）</th><th>物防</th><th>魔防</th><th>屬性</th><th>招式</th></tr></thead><tbody><tr data-arm="1"><td><span class="zk-arm"><i class="zk-no">1</i><img src="../assets/mob/8800003.png" alt="" loading="lazy"><a href="../mobs/?id=8800003">手臂 1</a></span></td><td>33,000,000</td><td>1,344,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（300）</td></tr><tr data-arm="2"><td><span class="zk-arm"><i class="zk-no">2</i><img src="../assets/mob/8800004.png" alt="" loading="lazy"><a href="../mobs/?id=8800004">手臂 2</a></span></td><td>33,000,000</td><td>1,344,000</td><td>800</td><td>800</td><td>—</td><td>全畫面魔法攻擊；另一招會燒掉 MP（500）</td></tr><tr data-arm="3"><td><span class="zk-arm"><i class="zk-no">3</i><img src="../assets/mob/8800005.png" alt="" loading="lazy"><a href="../mobs/?id=8800005">手臂 3</a></span></td><td>22,000,000</td><td>896,000</td><td>800</td><td>950</td><td>火抗、冰弱、毒免</td><td>火屬性範圍攻擊、放毒霧</td></tr><tr data-arm="4"><td><span class="zk-arm"><i class="zk-no">4</i><img src="../assets/mob/8800006.png" alt="" loading="lazy"><a href="../mobs/?id=8800006">手臂 4</a></span></td><td>22,000,000</td><td>896,000</td><td>800</td><td>950</td><td>冰抗、雷抗、火弱</td><td>從天上掉下來的冰柱、雷屬性攻擊</td></tr><tr data-arm="5"><td><span class="zk-arm"><i class="zk-no">5</i><img src="../assets/mob/8800007.png" alt="" loading="lazy"><a href="../mobs/?id=8800007">手臂 5</a></span></td><td>27,500,000</td><td>1,120,000</td><td>1050</td><td>1050</td><td>—</td><td>對玩家施放封印、黑暗、詛咒、虛弱</td></tr><tr data-arm="6"><td><span class="zk-arm"><i class="zk-no">6</i><img src="../assets/mob/8800008.png" alt="" loading="lazy"><a href="../mobs/?id=8800008">手臂 6</a></span></td><td>30,000,000</td><td>1,120,000</td><td>1050</td><td>1050</td><td>—</td><td>提升全體物攻／魔攻／物防／魔防，還會幫自己回血</td></tr><tr data-arm="7"><td><span class="zk-arm"><i class="zk-no">7</i><img src="../assets/mob/8800009.png" alt="" loading="lazy"><a href="../mobs/?id=8800009">手臂 7</a></span></td><td>25,300,000</td><td>1,030,400</td><td>1050</td><td>750</td><td>—</td><td>大範圍石柱攻擊</td></tr><tr data-arm="8"><td><span class="zk-arm"><i class="zk-no">8</i><img src="../assets/mob/8800010.png" alt="" loading="lazy"><a href="../mobs/?id=8800010">手臂 8</a></span></td><td>25,300,000</td><td>1,030,400</td><td>1050</td><td>750</td><td>—</td><td>撞擊地面，全畫面攻擊</td></tr></tbody></table></div></details><h3>祭品材料</h3><ul class="it-items"><li><i class="it-ico"><img src="img/item_4001017.png" alt="" loading="lazy"></i><div><a href="../items/?id=4001017">火焰之眼</a><span>把被封印的殘暴炎魔樹的種子人工製作。用於殘暴炎魔祭壇祭品的材料。</span></div></li><li><i class="it-ico"><img src="img/item_4001018.png" alt="" loading="lazy"></i><div><a href="../items/?id=4001018">火石的母礦</a><span>擁有火焰的礦石母礦。為殘暴炎魔祭壇所使用的祭品材料。</span></div></li><li><i class="it-ico"><img src="img/item_4031061.png" alt="" loading="lazy"></i><div><a href="../items/?id=4031061">火石母礦碎片</a><span>有火焰礦石母礦的碎片。</span></div></li><li><i class="it-ico"><img src="img/item_4031062.png" alt="" loading="lazy"></i><div><a href="../items/?id=4031062">火山的心臟</a><span>含有提煉祭品所需的火山熾熱氣息。</span></div></li></ul>
       <p class="it-note">HP、經驗、招式和召喚的小怪，都跟 2006 年左右的舊版一樣。3.0.0 之後如果有調整，以遊戲裡為準。</p>
-      <nav class="it-pager"><a href="#sheep">‹ 牧羊場的迎新年</a><a href="#soon">即將公開 ›</a></nav>
+      <nav class="it-pager"><a href="#sheep">‹ 牧羊場的迎新年</a><a href="#awaken">冒險家戒指 覺醒 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 冒險家戒指 覺醒 -->
+<section class="it-slide" id="s-awaken" data-hash="awaken">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 60% 0%,#8A3A34 0%,#33243F 50%,#0B1128 100%)"><div class="it-hero-in">
+      <div class="it-no">07 ・ 任務</div>
+      <h2>冒險家戒指 覺醒</h2>
+      <p>亡者之林裡，有人被怪物襲擊倒在地上。去看看發生了什麼事。</p>
+      <div class="it-chips"><span class="it-chip">2027/01/07 維護後，常態開放</span><span class="it-chip">Lv.70 以上</span><span class="it-chip">完成三轉</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>怎麼接任務</h3>
+      <div class="it-cols">
+        <ol class="it-steps">
+          <li>先解完整串冒險家戒指任務，最後一個是「<b>[冒險家的戒指] 冒險家的戒指</b>」。還沒解的話看<a href="../ring/">冒險家戒指攻略</a>。</li>
+          <li>角色要 <b>Lv.70 以上</b>，而且<b>完成三轉</b>。</li>
+          <li>到冰原雪域的<b>亡者之林</b>，找倒在地上的 NPC「<b>倒下的人</b>」。</li>
+          <li>跟他對話，接「<b>[冒險家的戒指] 無法安眠的亡靈</b>」。</li>
+        </ol>
+        <figure class="it-shot it-pix"><img src="img/awaken_npc.png" alt="亡者之林裡倒在地上的 NPC 倒下的人" loading="lazy"><figcaption>亡者之林的「倒下的人」</figcaption></figure>
+      </div>
+      <figure class="it-shot"><img src="img/awaken_quest.png" alt="倒下的人的對話視窗，可接任務無法安眠的亡靈" loading="lazy"><figcaption>第一個任務：無法安眠的亡靈</figcaption></figure>
+
+      <h3>覺醒後的能力</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>戒指</th><th>力量・敏捷・智力・幸運</th><th>HP</th><th>MP</th></tr></thead>
+        <tbody>
+          <tr><td>覺醒的冒險家的戒指-生命</td><td>各 +1</td><td>+1000</td><td>—</td></tr>
+          <tr><td>覺醒的冒險家的戒指-靈魂</td><td>各 +1</td><td>—</td><td>+1000</td></tr>
+          <tr><td>覺醒的冒險家的戒指-調和</td><td>各 +1</td><td>+500</td><td>+500</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="it-shot" style="margin-top:14px"><img src="img/awaken_rings.png" alt="三種覺醒的冒險家戒指與能力" loading="lazy"><figcaption>三種都要 Lv.70，不能交換</figcaption></figure>
+      <p class="it-note">現在的戒指是生命 HP +500、靈魂 MP +500、調和 HP 和 MP 各 +250。覺醒後加倍，還多了四項能力各 +1。冒險家戒指系列不能同時戴兩個。</p>
+
+      <h3>弄丟戒指、想換一種</h3>
+      <div class="it-cols">
+        <div class="it-card"><p>戒指會跟著任務<b>一段一段變強</b>。每一段都可以到<b>魔法森林圖書館</b>的「<b>生命研究祭壇</b>」：</p><ul><li>弄丟了，可以補發。</li><li>想換成生命、靈魂、調和的另一種，可以交換。</li></ul></div>
+        <figure class="it-shot it-pix"><img src="img/awaken_altar.png" alt="魔法森林圖書館的生命研究祭壇" loading="lazy"><figcaption>魔法森林圖書館的生命研究祭壇</figcaption></figure>
+      </div>
+      <div class="it-warn">中間每一段要打什麼、收什麼材料，還沒公開。開放後會補上。</div>
+      <nav class="it-pager"><a href="#zakum">‹ 殘暴炎魔</a><a href="#erosion">侵蝕地帶調查 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 侵蝕地帶調查 -->
+<section class="it-slide" id="s-erosion" data-hash="erosion">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 40% 0%,#7A1E3E 0%,#2E1230 50%,#0B0B1E 100%)"><div class="it-hero-in">
+      <div class="it-no">08 ・ 經驗活動</div>
+      <h2>侵蝕地帶調查</h2>
+      <p>各地的怪物被異常魔力侵蝕了。組隊進去打倒牠們，拿經驗值。</p>
+      <div class="it-chips"><span class="it-chip">2027/01/07 維護後 ～ 01/27 23:59</span><span class="it-chip">Lv.25 以上</span><span class="it-chip">1～3 人</span><span class="it-chip">每天 8 次</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>怎麼玩</h3>
+      <div class="it-cols">
+        <ol class="it-steps">
+          <li>從楓之谷郵箱接「<b>[侵蝕地帶調查] 異常魔力</b>」，到<b>魔法森林圖書館</b>找<b>漢斯</b>。</li>
+          <li>組 <b>1～3 人</b>隊伍，一個人也能進。</li>
+          <li>照等級到對應的地圖入場（看下面的表）。</li>
+          <li><b>12 分鐘</b>內打倒被侵蝕的怪物，最多 <b>20 階段</b>，拿經驗值。</li>
+        </ol>
+        <figure class="it-shot it-pix"><img src="img/erosion_fight.png" alt="在侵蝕地帶打倒怪物拿到經驗值" loading="lazy"><figcaption>打倒被侵蝕的怪物拿經驗</figcaption></figure>
+      </div>
+      <div class="it-warn">每天可以進 <b>8 次</b>。經驗照<b>每個人的貢獻</b>分，貢獻太低的人<b>一點經驗都拿不到</b>。</div>
+
+      <h3>幾等去哪裡</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>等級</th><th>地區</th><th>入口地圖</th></tr></thead>
+        <tbody>
+          <tr><td>25～40</td><td>墮落城市</td><td>墮落城市南方工地</td></tr>
+          <tr><td>35～55</td><td>勇士之村</td><td>岩石路Ⅲ</td></tr>
+          <tr><td>50～70</td><td>天空之城</td><td>雲彩公園Ⅱ</td></tr>
+          <tr><td>65～85</td><td>奇幻村</td><td>森林迷宮V</td></tr>
+          <tr><td>80～105</td><td>冰原雪域</td><td>結冰的平原Ⅱ</td></tr>
+          <tr><td>100～150</td><td>冰原雪域廢棄礦坑</td><td>狼的領土Ⅴ</td></tr>
+        </tbody>
+      </table></div>
+      <p class="it-note">等級重疊的時候，兩邊都能進。打開大地圖也看得到入口。</p>
+
+      <h3>每日任務</h3>
+      <div class="it-cols">
+        <div class="it-card"><ul><li>先完成「<b>[侵蝕地帶調查] 派遣</b>」。</li><li>之後每天可以做一次「<b>[侵蝕地帶調查] 抑制侵蝕擴散</b>」。</li><li>每次拿<b>侵蝕結晶 10 個</b>。</li></ul></div>
+        <figure class="it-shot it-pix"><img src="img/erosion_crystal.png" alt="道具侵蝕結晶" loading="lazy"><figcaption>侵蝕結晶：能給同世界自己的角色，用到 2027/01/28 00:00</figcaption></figure>
+      </div>
+
+      <h3>用結晶換東西</h3>
+      <p>找入場地圖的<b>老獵人</b>換，開到 2027/01/27 23:59。</p>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>道具</th><th>一份幾個</th><th>價格</th><th>可以換幾次</th></tr></thead>
+        <tbody>
+          <tr><td><b>抵禦侵蝕之人的勳章</b></td><td>1</td><td>結晶 70 個</td><td>1</td></tr>
+          <tr><td><b>抗侵蝕藥水</b></td><td>1</td><td>結晶 1 個</td><td>5</td></tr>
+          <tr><td><b>抗侵蝕藥水</b></td><td>1</td><td>50,000 楓幣</td><td>—</td></tr>
+          <tr><td>烤鰻魚</td><td>20</td><td>結晶 1 個</td><td>10</td></tr>
+          <tr><td>棒冰棒</td><td>10</td><td>結晶 1 個</td><td>10</td></tr>
+          <tr><td>礦泉水</td><td>10</td><td>結晶 1 個</td><td>10</td></tr>
+          <tr><td>紅豆刨冰</td><td>5</td><td>結晶 1 個</td><td>10</td></tr>
+          <tr><td>白色濃縮藥水</td><td>25</td><td>結晶 1 個</td><td>20</td></tr>
+          <tr><td>濃縮活力藥水</td><td>15</td><td>結晶 1 個</td><td>20</td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-top:14px">
+        <li><b>勳章</b>要 70 個結晶。只靠每日任務，做 <b>7 天</b>就夠。官方圖上沒有寫加能力。</li>
+        <li><b>抗侵蝕藥水</b>：12 分鐘內打侵蝕怪物經驗變多。地圖裡要有 <b>2 個人以上</b>，才有 100% 效果。<b>不能跟神聖祈禱疊加</b>，離開地圖就消失。</li>
+      </ul>
+      <figure class="it-shot"><img src="img/erosion_shop.png" alt="老獵人的商店、勳章與抗侵蝕藥水說明" loading="lazy"><figcaption>老獵人的商店</figcaption></figure>
+      <nav class="it-pager"><a href="#awaken">‹ 冒險家戒指 覺醒</a><a href="#pass">無盡之旅通行證 ›</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- 無盡之旅通行證 -->
+<section class="it-slide" id="s-pass" data-hash="pass">
+  <div class="it-page">
+    <header class="it-hero" style="background:radial-gradient(ellipse at 60% 0%,#3C93C4 0%,#1C4F82 50%,#0B1F3C 100%)"><div class="it-hero-in">
+      <div class="it-no">09 ・ 每週任務</div>
+      <h2>無盡之旅通行證</h2>
+      <p>每週做任務收集足跡，一階一階領獎勵。</p>
+      <div class="it-chips"><span class="it-chip">2027/01/07 維護後 ～ 02/17 23:59</span><span class="it-chip">Lv.10 以上</span><span class="it-chip">一個帳號一隻角色</span></div>
+    </div></header>
+    <div class="it-body">
+      <h3>怎麼玩</h3>
+      <div class="it-cols">
+        <ol class="it-steps">
+          <li>選<b>一隻角色</b>參加。整個活動，一個帳號<b>只能選一隻</b>。</li>
+          <li>每週做任務，拿<b>足跡</b>。</li>
+          <li>足跡會提升階級，最高 <b>15 階</b>。升到就能領那一階的獎勵。</li>
+        </ol>
+        <div class="it-card"><ul><li>一週最多拿 <b>400 足跡</b>。</li><li>每週四 <b>00:00</b> 重新算。</li><li>不夠可以用楓葉點數補：<b>10 足跡 = 12 點</b>。</li></ul></div>
+      </div>
+      <div class="it-warn">先想好要用哪隻。參加的角色<b>刪掉之後，不能換一隻重新參加</b>。</div>
+      <figure class="it-shot"><img src="img/pass_ui.png" alt="無盡之旅通行證活動介面" loading="lazy"><figcaption>活動介面：三條路，各 15 階</figcaption></figure>
+
+      <h3>每週任務</h3>
+      <div class="it-tblwrap"><table class="it-tbl">
+        <thead><tr><th>任務</th><th>第一段</th><th>第二段</th><th>第三段</th><th>全做完</th></tr></thead>
+        <tbody>
+          <tr><td>每週登入</td><td>1 次：10</td><td>3 次：50</td><td>5 次：100</td><td><b>160</b></td></tr>
+          <tr><td>打等級範圍怪物</td><td>300 隻：20</td><td>500 隻：40</td><td>1,000 隻：100</td><td><b>160</b></td></tr>
+          <tr><td>完成組隊任務</td><td>1 次：20</td><td>2 次：30</td><td>3 次：50</td><td><b>100</b></td></tr>
+          <tr><td>消滅 BOSS</td><td>1 次：20</td><td>2 次：30</td><td>3 次：50</td><td><b>100</b></td></tr>
+          <tr><td>使用恢復道具</td><td>100 次：20</td><td>200 次：40</td><td>圖上沒拍到</td><td>60 以上</td></tr>
+        </tbody>
+      </table></div>
+      <p class="it-note">數字是拿到的足跡。官方圖片只拍到這裡，下面可能還有別的任務。</p>
+      <div class="it-card"><h4>不用全做</h4><p>登入 5 次 160 ＋ 打怪 1,000 隻 160 ＋ 組隊任務 3 次 100 ＝ <b>420</b>，這週的 400 就滿了。</p></div>
+
+      <h3>三條路的獎勵</h3>
+      <p>這是 <b>15 階全部領完</b>的總數量。</p>
+      <h4 class="it-road">冒險之路<small>免費</small></h4>
+      <ul class="it-items">
+        <li><i class="it-ico"><img src="img/item_2000002.png" alt="" loading="lazy"></i><div><b>白色藥水 ×200</b><span>永久</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2000006.png" alt="" loading="lazy"></i><div><b>活力藥水 ×200</b><span>永久</span></div></li>
+        <li><i class="it-ico"><img src="img/pass_sauna.png" alt="" loading="lazy"></i><div><b>特級經驗值桑那使用券 ×6</b><span>用到 2/17</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2320000.png" alt="" loading="lazy"></i><div><b>瞬移之石 ×10</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2450067.png" alt="" loading="lazy"></i><div><b>經驗值 1.5 倍券（30 分鐘） ×6</b><span>領取後 7 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5130000.png" alt="" loading="lazy"></i><div><b>護身符 ×5</b><span>打開後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2022003.png" alt="" loading="lazy"></i><div><b>烤鰻魚 ×200</b><span>永久</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2022000.png" alt="" loading="lazy"></i><div><b>礦泉水 ×200</b><span>永久</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2833731.png" alt="" loading="lazy"></i><div><b>高級染髮卷 ×1</b><span>打開後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2433928.png" alt="" loading="lazy"></i><div><b>選擇型欄位 4 格擴充券 ×1</b><span>領取後 7 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2450064.png" alt="" loading="lazy"></i><div><b>經驗值 2 倍券（30 分鐘） ×2</b><span>領取後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/pass_fire.png" alt="" loading="lazy"></i><div><b>燃燒的粉絲心意 ×1</b><span>永久</span></div></li>
+      </ul>
+      <h4 class="it-road">躍進之路<small>商城 590</small></h4>
+      <ul class="it-items">
+        <li><i class="it-ico"><img src="img/pass_sauna.png" alt="" loading="lazy"></i><div><b>特級經驗值桑那使用券 ×60</b><span>用到 2/17</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5041000.png" alt="" loading="lazy"></i><div><b>高級瞬移之石 ×30</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2450064.png" alt="" loading="lazy"></i><div><b>經驗值 2 倍券（30 分鐘） ×30</b><span>領取後 7 天或 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5130000.png" alt="" loading="lazy"></i><div><b>護身符 ×10</b><span>打開後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5510000.png" alt="" loading="lazy"></i><div><b>原地復活術 ×10</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_2433928.png" alt="" loading="lazy"></i><div><b>選擇型欄位 4 格擴充券 ×4</b><span>領取後 7 天</span></div></li>
+      </ul>
+      <h4 class="it-road">綻放之路<small>商城 1,090</small></h4>
+      <ul class="it-items">
+        <li><i class="it-ico"><img src="img/pass_anvil.png" alt="" loading="lazy"></i><div><b>神秘鐵砧 ×6</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5152053.png" alt="" loading="lazy"></i><div><b>皇家整形券 ×10</b><span>打開後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5222214.png" alt="" loading="lazy"></i><div><b>閃亮彗星 ×5</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5150040.png" alt="" loading="lazy"></i><div><b>皇家美髮券 ×10</b><span>打開後 14 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5390006.png" alt="" loading="lazy"></i><div><b>咆哮老虎喇叭 ×2</b><span>打開後 30 天</span></div></li>
+        <li><i class="it-ico"><img src="img/item_1102245.png" alt="" loading="lazy"></i><div><b>太陽公公披風 ×1</b><span>永久</span></div></li>
+        <li><i class="it-ico"><img src="img/pass_score.png" alt="" loading="lazy"></i><div><b>幻想樂譜 ×1</b><span>用到 2/17</span></div></li>
+        <li><i class="it-ico"><img src="img/item_5151040.png" alt="" loading="lazy"></i><div><b>平衡混合染色卷 ×1</b><span>打開後 14 天</span></div></li>
+      </ul>
+      <div class="it-warn">要先啟用<b>躍進之路</b>，才能啟用<b>綻放之路</b>。所以想走綻放之路，兩張加起來是 <b>1,680</b>。</div>
+      <p class="it-note">寫「打開後」的，領到的是交換券，數量已經換算成打開後拿到的。交換券大多要在 7～30 天內打開。</p>
+      <figure class="it-shot"><img src="img/pass_items.png" alt="燃燒的粉絲心意與太陽公公披風" loading="lazy"><figcaption>燃燒的粉絲心意、太陽公公披風：都是披風，官方圖上沒有寫加能力</figcaption></figure>
+      <ul>
+        <li>獎勵大多<b>不能交易</b>。<a href="#sauna">特級經驗值桑那使用券</a>和躍進之路的選擇型欄位 4 格擴充券，可以在同伺服器內轉移。</li>
+        <li>現金道具可以用商城的現金保管箱，給同伺服器的角色。</li>
+        <li><b>幻想樂譜</b>：用月光共鳴石合成時，可以當材料，代替奇幻黑色寵物。用到 2/17 23:59。</li>
+      </ul>
+      <nav class="it-pager"><a href="#erosion">‹ 侵蝕地帶調查</a><a href="#soon">即將公開 ›</a></nav>
     </div>
   </div>
 </section>
@@ -549,18 +756,17 @@ body.kd-body{background:var(--it-night)}
 <section class="it-slide" id="s-soon" data-hash="soon">
   <div class="it-page">
     <header class="it-hero" style="background:radial-gradient(ellipse at 50% 0%,#2D3E86 0%,#16204A 50%,#0B1128 100%)"><div class="it-hero-in">
-      <div class="it-no">07 ・ 預告</div>
+      <div class="it-no">10 ・ 預告</div>
       <h2>即將公開</h2>
-      <p>這些內容官方還沒放出細節，公開後這裡會補上。</p>
+      <p>官方先放出一部分預告。完整玩法公開後，這裡會補上。</p>
     </div></header>
     <div class="it-body">
       <ul class="it-soon">
-        <li><time>12/31</time><b>冒險家戒指 覺醒</b></li>
-        <li><time>12/31</time><b>侵蝕地帶調查</b></li>
-        <li><time>12/31</time><b>神秘活動</b></li>
         <li><time>01/21</time><b>福氣滿滿紅燈籠祭</b></li>
       </ul>
-      <nav class="it-pager"><a href="#zakum">‹ 殘暴炎魔</a><a href="#home">回首頁 ›</a></nav>
+      <h3>福氣滿滿紅燈籠祭</h3>
+      <p>到羊獸人的村莊過春節：掛起巨大的紅燈籠、找回遺失的春聯、看煙火、吃湯圓，還有舞獅表演。</p>
+      <nav class="it-pager"><a href="#pass">‹ 無盡之旅通行證</a><a href="#home">回首頁 ›</a></nav>
     </div>
   </div>
 </section>
