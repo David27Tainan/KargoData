@@ -824,7 +824,7 @@ body.kd-body{background:var(--it-night)}
 
   // BGM
   var bt=document.querySelector('.it-bgm'),au=document.getElementById('itBgm');
-  au.volume=.45;
+  au.volume=.3;
   function ui(on){bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on?'true':'false');bt.title=on?'關閉背景音樂':'播放背景音樂'}
   // 預設開啟；使用者按掉後記住（kd-bgm=off）。瀏覽器擋自動播放時，等第一次點擊／按鍵再開始。
   var KEY='kd-bgm';function pref(){try{return localStorage.getItem(KEY)!=='off'}catch(e){return true}}
